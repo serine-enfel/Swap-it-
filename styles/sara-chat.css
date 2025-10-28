@@ -1,0 +1,331 @@
+/* ================= BODY & GENERAL STYLES ================= */
+body {
+  background-image: linear-gradient(to left, #b9c4bd, #ecfaf2);
+  padding: 0;
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ================= CONVERSATION HEADER ================= */
+.convoHeader,
+.recieverInfo {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.convoHeader {
+  background-image: linear-gradient(45deg, #4cda82, #718d7d);
+  border-top-left-radius: 15px;
+  border-top-right-radius: 15px;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  border-bottom: 1px solid rgb(212, 209, 209);
+  top: 0;
+  right: 0;
+  left: 0;
+  justify-content: space-between;
+  padding: 10px;
+  position: fixed;
+}
+
+.recieverInfo {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  column-gap: 10px;
+}
+
+/* ================= BACK BUTTON ================= */
+.backToInboxLink {
+  text-decoration: none;  /* remove underline */
+  color: inherit;         /* keep text colors same */
+  display: block;         /* make whole box clickable */
+}
+
+.backToInbox {
+  font-size: 20px;
+  padding: 0;
+  margin: 0;
+}
+
+/* ================= PROFILE PIC ================= */
+.profilePic {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  width: 40px;
+  height: 40px;
+  text-align: center;
+  background-color: rgb(104, 252, 178);
+  font-size: 21px;
+  border: none;
+  border-radius: 12px;
+}
+
+/* ================= RECEIVER STATUS ================= */
+.recieverStatus {
+  display: flex;
+  flex-direction: column;
+  row-gap: 0px;
+}
+
+.recieverProfileName {
+  padding-top: 1em;
+  font-weight: bold;
+  align-self: center;
+  padding-bottom: 0;
+  max-height: 60px;
+  word-break: break-word;
+  overflow-y: auto;
+  min-width: 30px;
+  max-width: 200px;
+  margin-left: 5px;
+}
+
+.stats {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  column-gap: 1px;
+  padding: 0;
+  padding-top: 0;
+  margin-top: 0;
+}
+
+.statusIcon {
+  width: 10px;
+  height: 10px;
+  border: none;
+  border-radius: 5px;
+  animation: flash 2s infinite linear normal;
+}
+
+@keyframes flash {
+  0% { background-color: rgb(26, 243, 73); }
+  100% { background-color: green; }
+}
+
+.statusText {
+  margin: 0;
+  font-size: 13px;
+}
+
+/* ================= SWAP STATUS ================= */
+.swapStatus {
+  display: flex;              
+  align-items: center;         
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 500;
+  width: fit-content;
+  color: white;
+  padding: 0.5em 0.6em;
+  border-radius: 19px;
+}
+
+.pendingEmoji {
+  display: none;
+}
+
+.pen {
+  display: block;
+}
+
+.pending {
+  background-image: linear-gradient(45deg, rgb(46, 165, 52), #013c31);
+}
+
+/* ================= MESSAGE TYPING AREA ================= */
+.messageTypingspace {
+  display: flex;
+  flex-direction: row;
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  background-color: #013c31;
+}
+
+.messageArea {
+  width: 100%;
+  height: 40px;
+  align-self: center;
+  border: none;
+  border-radius: 20px;
+  align-content: center;
+  font-size: 15px;
+  resize: none;
+  max-height: 60px;
+  padding-left: 20px;
+  padding-right: 20px;
+  margin: 7px;
+}
+
+.messageArea:focus {
+  outline: none;
+}
+
+.sendMessageButton {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50px;
+  margin: 5px;
+  cursor: pointer;
+  align-self: center;
+  border: none;
+}
+
+.inboxImage {
+  width: 35px;
+  height: 35x;
+}
+
+/* ================= SWAP DROPDOWN ================= */
+.swapDropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.swapDropdownBtn {
+  background-color: #227040;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.swapDropdownContent {
+  display: none; 
+  position: absolute;
+  right: -42px;
+  background-color: #b6f8c6;
+  min-width: 250px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  z-index: 100;
+  padding: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.swapDropdown:hover .swapDropdownContent {
+  display: block;
+}
+
+.swapItem {
+  background-image: linear-gradient(45deg, rgb(77, 187, 178), rgb(113, 240, 145));
+  padding: 8px;
+  margin-bottom: 5px;
+  border-radius: 8px;
+}
+
+.swapInfo p {
+  margin: 2px 0;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.swapInfo span {
+  font-size: 16px;
+  font-weight: 100;
+}
+
+.swapActions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 5px;
+}
+
+.swapBtn {
+  padding: 10px;
+  border: none;
+  border-radius: 30px;
+  color: #ecfaf2;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.cancel {
+  background-image: linear-gradient(45deg, rgb(197, 9, 9), rgb(240, 94, 27));
+  box-shadow: 0px 2px 2px rgba(0,0,0,0.5);
+}
+
+.finalize {
+  background-image: linear-gradient(45deg, rgb(4, 71, 1), rgb(4, 175, 13));
+  box-shadow: 0px 2px 2px rgba(0,0,0,0.5);
+}
+
+.messagesContainer{
+  margin-top: 100px;
+}
+
+.messageReceived{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-left: 10px;
+}
+.messageSent{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-right: 10px;
+}
+.messageText{
+  background-color: #cfdad3;
+  padding: 10px;
+  width: fit-content;
+  max-width: 600px;
+  line-break: auto;
+  word-break: break-all;
+  
+  
+ 
+  margin-bottom: 0;
+}
+.messagedTime{
+  font-size: 13px;
+  
+  color: gray;
+  
+}
+.recieved{
+border-bottom-left-radius: 17px;
+  border-bottom-right-radius: 17px;
+  border-top-left-radius: 2px;
+  border-top-right-radius: 17px;
+}
+.sent{
+  border-bottom-left-radius: 17px;
+  border-bottom-right-radius: 17px;
+  border-top-left-radius: 17px;
+  border-top-right-radius: 2px;
+}
+
+/* ================= MEDIA QUERIES ================= */
+@media (max-width: 600px) {
+  .backToInbox {
+    font-size: 20px;
+    font-weight: bold;
+    padding: 0;
+    margin: 0;
+  }
+
+  .pendingEmoji {
+    display: block;
+    font-size: 15px;
+  }
+
+  .pen {
+    display: none;
+  }
+
+  .recieverProfileName {
+    max-width: 100px;
+  }
+}

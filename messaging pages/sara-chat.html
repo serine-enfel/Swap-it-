@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>chatting</title>
+  <link rel="stylesheet" href="../styles/sara-chat.css">
+</head>
+
+<body>
+
+  
+  <div class="convoHeader">
+    <div class="recieverInfo">
+      <a href="../inbox.html" class="backToInboxLink">
+        <p class="backToInbox">&larr;</p>
+      </a>
+      <div class="profilePic">
+        <p>s</p>
+      </div>
+
+      <div class="recieverStatus">
+        <div class="recieverProfileName">Sarah Jhonson</div>
+        <div class="stats">
+          <div class="statusIcon"></div>
+            <p class="statusText">Active Now</p>
+          
+        </div>
+      </div>
+    </div>
+    <div class="swapDropdown">
+  <button class="swapDropdownBtn">🛠 Finalize Swaps ▼</button>
+  <div class="swapDropdownContent">
+    <!-- Each swap will go here -->
+    <div class="swapItem">
+      <div class="swapInfo">
+        <p>Your item: <span> Bike</span></p>
+        <p>Their item: <span> Camera</span></p>
+      </div>
+      <div class="swapActions">
+        <button class="swapBtn finalize">Finalize Swap</button>
+        <button class="swapBtn cancel">Cancel</button>
+      </div>
+    </div>
+
+    <div class="swapItem">
+      <div class="swapInfo">
+        <p>Your item: <span>Book</span></p>
+        <p>Their item: <span>Headphones</span></p>
+      </div>
+      <div class="swapActions">
+        <button class="swapBtn finalize">Finalize Swap</button>
+        <button class="swapBtn cancel">Cancel</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+    <div class="swapStatus pending pen">
+     &#x23F3; Pending swap...
+    </div>
+    <div class="swapStatus pending pendingEmoji">
+     &#x23F3;
+    </div>
+  </div>
+
+  <div class="messagesContainer">
+    <!-- Example of a received message -->
+    <div class="messageReceived">
+      <p class="messageText recieved">Hey! Are you still interested in swapping?</p>
+      <span class="messagedTime">2 min ago</span>
+    </div>
+
+    <!-- Example of a sent message -->
+    <div class="messageSent">
+      <p class="messageText sent">Yes! I am. Your item looks great.</p>
+      <span class="messagedTime">1 min ago</span>
+    </div>
+  </div>
+
+  <div class="messageTypingspace">
+    <textarea type="text" placeholder="Type a message" class="messageArea"></textarea>
+    <button class="sendMessageButton"><img class="inboxImage" src="../inbox-images/sendButton.png"></button>
+  </div>
+</body>
+
+</html>
