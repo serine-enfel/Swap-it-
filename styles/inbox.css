@@ -1,0 +1,305 @@
+/* ================= BODY & SECTION ================= */
+body {
+  display: flex;
+  justify-content: center;
+  height: 100vh;
+  padding-bottom: 100px;
+  
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+section {
+  display: flex;
+  flex-direction: column;
+  width: 89%;
+}
+
+/* ================= GENERAL TEXT ================= */
+p {
+  margin: 0;
+  padding: 0;
+}
+
+span {
+  align-items: center;
+  align-content: center;
+}
+
+/* ================= PAGE HEADER ================= */
+.pageName {
+  color: rgb(103, 167, 8);
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.nameDesciption {
+  color: grey;
+  font-size: 14px;
+}
+
+/* ================= SEARCH BAR ================= */
+.inboxSearch {
+  margin-top: 25px;
+  padding: 0.2em;
+  display: flex;
+  align-items: center;
+  border: solid 1px grey;
+  border-radius: 7px;
+  cursor: pointer;
+  margin-bottom: 30px;
+}
+
+.inboxSearch:hover {
+  border-color: green;
+  box-shadow: 
+    2px 1px 3px rgba(3, 180, 3, 1), 
+    -2px -1px 3px rgba(3, 180, 3, 0.5);
+}
+
+.searchInput {
+  width: 100%;
+  border: none;
+}
+
+.searchInput:focus,
+.searchInput:hover {
+  border: none;
+  outline: none;
+}
+
+.searchIcon {
+  width: 20px;
+  opacity: 0.5;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+/* ================= INBOX LINKS & BOXES ================= */
+.inboxLink {
+  text-decoration: none; /* remove underline */
+  color: inherit;        /* keep text colors same */
+  display: block;        /* make whole box clickable */
+}
+
+.inboxes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 1em;
+  row-gap: 2em;
+}
+
+.inboxBox {
+  border: solid 1px rgb(224, 223, 223);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: row;
+  column-gap: 10px;
+  padding: 20px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.inboxBox:hover {
+  box-shadow: -10px 10px 10px rgb(188, 250, 188);
+  transform: translate(12px);
+}
+
+/* ================= PROFILE PIC ================= */
+.profilePic {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  width: 40px;
+  height: 40px;
+  text-align: center;
+  background-color: rgb(104, 252, 178);
+  font-size: 21px;
+  border: none;
+  border-radius: 12px;
+}
+
+/* ================= INBOX INFO ================= */
+.inboxInfoSpace {
+  display: flex;
+  flex-direction: column;
+  width: 87%;
+}
+
+.inboxPersonName {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  height: 50px;
+  
+  
+}
+
+.notifInfo {
+  display: flex;
+  flex-direction: row;
+  column-gap: 5px;
+  padding-right: 5px;
+  align-items: center;
+}
+
+.profileName {
+  color: black;
+  font-weight: bold;
+  font-size: 20px;
+  max-height: 55px;
+  word-break: break-word;
+  overflow-y: auto;
+}
+
+.newMessages {
+  font-size: 12px;
+  color: white;
+  background-image: linear-gradient(45deg, rgb(7, 87, 11), rgb(112, 160, 105));
+  padding: 0.3em 0.5em;
+  border-radius: 13px;
+}
+
+.messageTime,
+.lastmessage {
+  color: grey;
+  
+}
+.messageTime{
+align-self: center;
+}
+
+.lastmessage {
+  font-size: 17px;
+  padding-top: 5px;
+}
+
+/* ================= STATUS ================= */
+.status {
+  display: flex;              
+  align-items: center;         
+  justify-content: center;
+  gap: 0.2em;
+  font-size: 12px;
+  width: fit-content;
+  color: white;
+  padding: 0.3em 0.5em;
+  border-radius: 13px;
+}
+
+.pending {
+  background-image: linear-gradient(45deg, rgb(46, 165, 52), #013c31);
+}
+
+.accepted {
+  background-image: linear-gradient(45deg, rgb(46, 165, 52), #22e75d);
+}
+
+.canceled {
+  background-image: linear-gradient(45deg, rgb(253, 13, 13), #f06d17);
+}
+
+/* ================= SWAPS ================= */
+.allSwaps {
+  background-color: #96d4bb;
+  padding: 0.1em;
+  border: solid 1px gray;
+  margin: 1em 0;
+  border-radius: 12px;
+  position: relative;
+}
+
+.itemsOfSwap {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-content: center;
+  padding: 0.5em;
+  border-bottom: 1px solid grey;
+}
+
+.itemN {
+  width: 100%;
+  align-items: center;
+  text-align: center;
+  flex: 1;
+  
+}
+
+.whosItem {
+  margin-bottom: 0;
+  color: #013c31;
+  font-weight: bold;
+}
+
+.swapIcon-container {
+  align-content: center;
+  flex: 1;
+}
+
+.swapIcon {
+  text-align: center;
+  height: 40px;
+  border: none;
+  border-radius: 13px;
+  font-size: 25px;
+  font-weight: bold;
+  background-image: linear-gradient(45deg, rgb(7, 87, 11), rgb(112, 160, 105));
+  box-shadow: 0px 0px 7px rgb(127, 128, 127);
+}
+
+/* ================= DETAILS DROPDOWN ================= */
+details summary {
+  cursor: pointer;
+  font-weight: bold;
+  padding-left: 5px;
+  margin-top: 0px;
+  color: #555;
+}
+
+.moreSwapsList {
+  position: absolute; /*appear on top */
+  top: 100%;          
+  left: 0;
+  background: #96d4bb;
+  border: 1px solid #ccc;
+  padding: 10px;
+  width: 95%;        
+  display: none;     /* hidden by default */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  z-index: 10;       /* above everything */
+
+  
+  max-height: 150px; /*limiting height*/
+  overflow-y: auto;  /*to scroll down*/
+}
+
+.moreSwaps[open] .moreSwapsList {
+  display: block;
+}
+
+/* ================= MEDIA QUERIES ================= */
+@media (max-width: 600px) {
+  .inboxes {
+    display: flex;
+    flex-direction: column;
+  }
+  .inboxPersonName {
+  display: flex;
+  flex-direction: column;}
+ .itemsOfSwap {
+  display: flex;
+  flex-direction: column;
+ }
+ .messageTime{
+  align-self: flex-end;
+ }
+ .itemN{
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  padding: 5px;
+ }
+}
+
+
+

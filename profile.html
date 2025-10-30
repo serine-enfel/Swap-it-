@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="profile.css" />
+</head>
+
+<body>
+    <header>
+        <div class="left-header">
+            <h1 id="profile-title"></h1>
+        </div>
+        <div class="right-header">
+            <i class="fa-solid fa-bell notification-icon"></i>
+            <a id="edit-btn" href="editprofile.html">
+                <i class="fa-solid fa-pen"></i> Edit Profile
+            </a>
+        </div>
+    </header>
+
+    <section class="profile-info">
+        <img id="profile-picture" src="https://cdn-icons-png.flaticon.com/512/847/847969.png" alt="Profile Picture">
+        <div class="profile-details">
+            <h2 id="profile-name"></h2>
+            <p id="profile-email"></p>
+            <p id="profile-location"><i class="fa-solid fa-location-dot"></i></p>
+            <blockquote id="profile-quote">"Creating beauty and harmony through sharing"</blockquote>
+        </div>
+
+        <section id="stats" class="stats"></section>
+    </section>
+
+    <nav class="profile-nav" id="profileNav">
+        <!--<button class="nav-btn active" data-section="profile-section">Profile</button>
+        <button class="nav-btn" data-section="items-section">Items</button>
+        <button class="nav-btn" data-section="history-section">History</button>
+        <button class="nav-btn" data-section="settings-section">Settings</button>-->
+    </nav>
+
+    <main id="content">
+        <!--<section id="profile-section" class="section active-section"></section>
+
+        <section id="items-section" class="section"></section>
+
+        <section id="history-section" class="section"></section>
+
+        <section id="settings-section" class="section"></section>-->
+    </main>
+
+    <!-- Add Item Popup -->
+    <div id="add-item-popup" class="popup-overlay">
+        <div class="popup">
+            <h3>Add New Item</h3>
+            <form id="add-item-form">
+                <label for="item-name" name="item-name">Item Name</label>
+                <input type="text" id="item-name" required>
+
+                <label for="item-description" name="item-description">Description</label>
+                <textarea id="item-description" rows="3" required></textarea>
+
+                <label for="item-image" name="item-image">Image URL</label>
+                <input type="text" id="item-image" placeholder="Optional">
+
+                <div class="popup-actions">
+                    <button type="submit" class="confirm-btn">Add</button>
+                    <button type="button" id="cancel-popup" class="cancel-btn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <script src="https://kit.fontawesome.com/a2d9a66b93.js" crossorigin="anonymous"></script>
+    <script src="profile.js"></script>
+</body>
+
+</html>

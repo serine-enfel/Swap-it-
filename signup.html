@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>  <!--I WILL ADD DECORATIONS WHEN I HOVER OVER THE BUTTONS-->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="signup.css">
+    <title>Sign Up</title>
+</head>
+
+<body>
+    <div class="container" id="container">
+        <div class="form-container individual-signup">
+            <form>
+                <h2>Join us</h2>
+                <h1>As Individual</h1>
+                <span>Discover creative swaps and connect with others like you</span>
+                <input type="text" placeholder="Full Name" id="username" size="15" maxlength="30" required/> <!-- name="" value="" required maxlength="" length="" checked-->
+                <input type="email" placeholder="Email" id="email" size="15" maxlength="30" required/>
+                <input type="password" placeholder="Password" id="password" size="15" maxlength="30" minlength="8" required/>
+                <input type="text" placeholder="City (optional)" id="city" maxlength="100">
+                <button>Sign Up</button>
+                <p class="signin-redirect">Already have an account? <a href="signin.html">Sign in here</a></p>
+            </form>
+        </div>
+
+
+        <div class="form-container company-signup">
+            <form>
+                <h2>Join us</h2>
+                <h1>as a Company</h1>
+                <span>Reach more customers and grow your business community</span>
+                <input type="text" placeholder="Company Name" id="companyname" size="15" maxlength="30" required/>
+                <input type="email" placeholder="Business Email" id="companyemail"size="15" maxlength="30" required/>
+                <input type="password" placeholder="Password" id="password" size="15" maxlength="30" minlength="8" required/>
+                <input type="text" placeholder="Company Registration Number" id="registrationnumber" size="15" maxlength="30" required/>
+                <input type="text" placeholder="Business type">
+                <button>Sign Up</button>
+                <p class="signin-redirect">Already have an account? <a href="signin.html">Sign in here</a></p>
+            </form>
+        </div>
+
+
+
+        <div class="toggle-container">
+            <div class="toggle">
+                <div class="toggle-pannel toggle-left">
+                    <h1>Looking for a swap?</h1>
+                    <p>Join us as an individual to share, create, and connect!</p>
+                    <button class="hidden" id="individualBtn">Individual</button>
+                </div>
+                <div class="toggle-pannel toggle-right">
+                    <h1>Have a business?</h1>
+                    <p>Sign up as a company to showcase your products and grow!</p>
+                    <button class="hidden" id="companyBtn">Company</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="signup.js"></script>
+</body>
+
+</html>

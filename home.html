@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home Page</title>
+   <!--link rel="stylesheet" href="styles/navbar.css">-->
+   <link rel="stylesheet" href="styles/home.css">
+   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+   <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+</head>
+<body>
+ 
+ <div id="navbar-container"></div>
+
+<script>
+  fetch("navbar.html")
+    .then(response => response.text())
+    .then(html => {
+      document.getElementById("navbar-container").innerHTML = html;
+    });
+</script>
+  
+<section class="hero">
+  <div class="desc">
+    <h1>SWAP what you don’t need, <br> get what you <span>LOVE!</span></h1>
+    <p>Browse available items and find your perfect swap.</p>
+
+    <section class="stats">
+      <div class="stat">
+        <h2>10k+</h2>
+        <p>Active Users</p>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="stat">
+        <h2>50k+</h2>
+        <p>Items Swapped</p>
+      </div>
+    </section>
+  </div>
+
+  <img class="pic" src="logoo/pic.jpg" alt="pic">
+</section>
+
+  <div class="description" >  
+
+    <h1>Swap, Share, Sustain Together</h1>
+  <p> 🌱 Sustainable Community Platform,
+   Join SwapIt - the  eco-friendly platform where you can exchange items with others, reduce waste, and build a sustainable community.</p>
+   <p>Two marketplaces, one mission: individuals swap items in the community marketplace, while companies trade recyclable materials in the B2B marketplace.</p>
+
+
+  
+     <div class="home-buttons">
+  <button class="start">get started</button>
+  <button class="about">learn more</button>
+     </div>
+</div>
+     <section class="process-section">
+     <div class="walking-text">>>> Why SwapIt ?</div>
+    </section>
+
+ <ul class="grid-container">
+  <li class="item"><i class="fa-solid fa-arrows-rotate"></i>
+    <h2> Easy Swapping</h2>
+     <p> Exchange items you no longer need for things you want.</p></li>
+  <li class="item"><i class="fa-solid fa-heart"></i><h2>Give Back</h2>
+  <p> Donate items to those who need them in your community.</p></li>
+  <li class="item"><i class="fa-solid fa-chart-line"></i><h2>B2B Marketplace</h2>
+  <p> Companies can trade recyclable materials in a dedicated business marketplace.</p></li>
+  <li class="item"><i class="fa-solid fa-chart-line"></i> <h2>Safe & Secure</h2>
+  <p> Verified users and secure transactions for peace of mind.</p></li>
+  <li class="item"><i class="fa-solid fa-shield-halved"></i><h2>Give Built-in Chat</h2>
+  <p> Communicate directly with other users through our platform.</p></li>
+  <li class="item"><i class="fa-solid fa-leaf"></i> <h2>Eco-Friendly</h2>
+  <p> Reduce waste and promote sustainability in your community.</p></li>
+</ul>
+
+   <section class="process-section">
+     <div class="walking-text"> process </div>
+      <h2 class="process-title">How It Works</h2>
+  <p class="process-subtitle">Get started in four simple steps</p>
+   </section>
+
+   <ul class="grid-process">
+  <li class="item"><i class="fas fa-dice-one"></i> <h2>Sign Up</h2>
+     <p> Create your free account and choose your user type.</p></li>
+  <li class="item"><i class="fas fa-dice-two"></i><h2>List or Browse</h2>
+  <p> Add items to swap/sell or browse what others offer.</p></li>
+  <li class="item"><i class="fas fa-dice-three "></i> <h2>Connect</h2>
+  <p> Chat with other users to arrange exchanges.</p></li>
+  <li class="item"><i class="fas fa-dice-four"></i><h2>Complete</h2>
+  <p> Meet up or ship items and complete the transaction.</p></li>
+     
+   </ul>
+
+   <section class="process-section">
+     <div class="walking-text"> Our Services</div>
+      <h2 class="process-title">Choose Your Role</h2>
+  <p class="process-subtitle">SwapIt serves two distinct communities working together for sustainability</p>
+   </section>
+
+
+   <ul class="grid-services">
+  <li class="item"> <h1>Individuals</h1>
+     <p> Create your free account and choose your user type.</p>
+     <ul class="ser-list">
+     <span><h3>&#9989; List unlimited items</h3></span>
+     <span><h3> &#9989; Browse community listings</h3></span>
+     <span><h3>&#9989; Built-in messaging</h3></span>
+     <span><h3>&#9989; Track your swaps</h3></span>
+     </ul>
+    
+    
+    </li>
+  <li class="item"><h1>Companies</h1>
+  <p> Add items to swap/sell or browse what others offer.</p>
+ <ul class="ser-list">
+     <span><h3>&#9989; List waste materials</h3></span>
+     <span><h3> &#9989; Browse company inventory</h3></span>
+     <span><h3>&#9989; Track sales analytics</h3></span>
+     <span><h3>&#9989; Manage B2B orders</h3></span>
+     </ul>
+
+</li>
+  </ul>
+
+<footer class="footer">
+  <section class="swap-section">
+  <div class="swap-container">
+    <div class="swap-image">
+      <img src="logoo/logo1.png" alt="SwapIt Logo">
+    </div>
+
+    <div class="swap-text">
+      <h2>Ready to Make a Difference?</h2>
+      <h1>Start Swapping <br>Now  </h1>
+      <p>Join thousands of users who are already making<br>
+      sustainable choices every day.</p>
+    </div>
+  </div>
+</section> 
+    <div class="footer-bottom"> 
+      <div class="footer-socials"> 
+        <h3> Follow Us :</h3> <a href="#" class="facebook"><i class="fab fa-facebook-f"></i></a> 
+        <a href="#" class="instagram"><i class="fab fa-instagram"></i></a> 
+        <a href="#" class="twitter"><i class="fab fa-x-twitter"></i></a> 
+        <a href="#" class="linkedin"><i class="fab fa-linkedin-in"></i></a> 
+      </div> 
+      <div class="footer-links"> <h3>Quick Links :</h3> 
+        <ul>
+           <li><a href="#">Home</a></li>
+           <li><a href="#">Browse Items</a></li> 
+           <li><a href="#">FAQ</a></li>
+            <li><a href="#">Contact</a></li> 
+          </ul>
+         </div> 
+         <div class="footer-links"> <p>© 2025 SwapIt. All rights reserved.</p>
+           <ul> <li><a href="#">Terms & Conditions</a></li> </ul> </div> </div> </footer>
+
+</body>
+</html>
