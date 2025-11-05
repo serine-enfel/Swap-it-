@@ -40,11 +40,11 @@ span {
 /* ================= SEARCH BAR ================= */
 .inboxSearch {
   margin-top: 25px;
-  padding: 0.2em;
+  padding: 10px;
   display: flex;
   align-items: center;
   border: solid 1px grey;
-  border-radius: 7px;
+  border-radius: 30px;
   cursor: pointer;
   margin-bottom: 30px;
 }
@@ -96,17 +96,17 @@ span {
   column-gap: 10px;
   padding: 20px;
   cursor: pointer;
-  transition: transform 0.2s ease;
+  transition: transform 0.4s ease;
 }
 
 .inboxBox:hover {
-  box-shadow: -10px 10px 10px rgb(188, 250, 188);
-  transform: translate(12px);
+box-shadow: 0 8px 16px rgba(13, 53, 98, 0.5);
+  transform: translateY(-1px) scale(1.03);
 }
 
 /* ================= PROFILE PIC ================= */
-.profilePic {
-  display: flex;
+.inboxProfilePic {
+  /*display: flex;
   justify-content: center;
   flex-direction: column;
   width: 40px;
@@ -115,7 +115,13 @@ span {
   background-color: rgb(104, 252, 178);
   font-size: 21px;
   border: none;
-  border-radius: 12px;
+  border-radius: 12px;*/
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 3px solid #76a289;
+    object-fit: cover;
+    display: inline-block;
 }
 
 /* ================= INBOX INFO ================= */
