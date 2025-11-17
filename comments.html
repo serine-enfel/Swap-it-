@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Comment Page</title>
+  <link rel="stylesheet" href="styles/comments.css">
+</head>
+
+<body>
+  <h2>Add a Comment</h2>
+  <section id="add-comment">
+
+    <form class="newcomment" action="/submit-comment" method="post">
+      <div class="profile">
+        <div class="commenterInfo">
+          <img class="comment_profile_pic" src="https://cdn-icons-png.flaticon.com/512/847/847969.png"
+            alt="Profile Picture">
+          <h3>someone</h3>
+        </div>
+      </div>
+      <div class="form-group">
+
+        <textarea id="comment" name="comment" rows="4" placeholder="Write your comment..." ></textarea>
+      </div>
+
+      <div class="buttonDiv">
+        <button type="submit" class="sendCommentButton">Post Comment</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="comment-header">
+    <h2>All Comments </h2>
+    <div class="sort">
+      <label for="sort">Sort by:</label>
+      <select id="sort" name="sort">
+        <option>Latest First</option>
+        <option>Oldest First</option>
+      </select>
+    </div>
+  </section>
+
+  <section id="comments">
+    <article class="comment">
+      <div class="profile">
+        <div class="commenterInfo">
+          <img class="comment_profile_pic" src="https://cdn-icons-png.flaticon.com/512/847/847969.png"
+            alt="Profile Picture">
+          <h3>someone</h3>
+        </div>
+        <div class="meatballMenu">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+      </div>
+
+      <p>This website looks amazing!</p>
+      <div class="commentTime">
+        <small>Posted on November 3, 2025</small>
+        <small> 9:54 am</small>
+      </div>
+      <div class="dropDownList">
+        <a class="dropDownitem" href="#">report</a>
+      </div>
+    </article>
+
+    <article class="comment">
+      <div class="profile">
+        <div class="commenterInfo">
+          <img class="comment_profile_pic" src="https://cdn-icons-png.flaticon.com/512/847/847969.png"
+            alt="Profile Picture">
+          <h3>someone</h3>
+        </div>
+        <div class="meatballMenu">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+      </div>
+      <p>I really like the design of this page.</p>
+      <div class="commentTime">
+        <small>Posted on November 2, 2025</small>
+        <small> 10:00 pm</small>
+
+      </div>
+      <div class="dropDownList">
+        <a class="dropDownitem" href="#">report</a>
+      </div>
+    </article>
+
+    <article class="comment">
+      <div class="profile">
+        <div class="commenterInfo">
+          <img class="comment_profile_pic" src="https://cdn-icons-png.flaticon.com/512/847/847969.png"
+            alt="Profile Picture">
+          <h3>someone</h3>
+        </div>
+        <div class="meatballMenu">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+      </div>
+      <p>Can you add dark mode soon?</p>
+      <div class="commentTime">
+        <small>Posted on November 1, 2025</small>
+        <small> 6:00 pm</small>
+      </div>
+      <div class="dropDownList">
+        <a class="dropDownitem" href="#">report</a>
+      </div>
+    </article>
+  </section>
+
+
+
+
+
+<script src="scripts/comments.js"></script>
+</body>
+
+</html>
