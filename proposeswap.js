@@ -56,3 +56,28 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 });
+
+
+
+
+
+document.addEventListener('DOMContentLoaded', function () {
+  const isLoggedIn = false;   // ← change to true to test logged-in
+
+  // When real login is ready, replace the line above with:
+  // const isLoggedIn = localStorage.getItem('userLoggedIn') === 'true';
+
+  document.querySelectorAll('.propose-swap-btn[data-requires-login="true"]').forEach(btn => {
+    if (!isLoggedIn) {
+      btn.classList.add('disabled');
+      btn.disabled = true;
+      btn.style.pointerEvents = 'auto';   // still allows our custom click
+
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        alert('You need to create a profile and log in to propose a swap!');
+      });
+    }
+  });
+});
