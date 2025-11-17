@@ -272,6 +272,8 @@ body {
 
 .messagesContainer{
   margin-top: 100px;
+  overflow-y: auto;
+  
 }
 
 .messageReceived{
