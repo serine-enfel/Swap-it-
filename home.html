@@ -6,16 +6,62 @@
   <title>Home Page</title>
    <!--link rel="stylesheet" href="styles/navbar.css">-->
    <link rel="stylesheet" href="styles/home.css">
+   <link rel="stylesheet" href="styles/navbar.css">
    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
    <link
   rel="stylesheet"
   href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 
 </head>
 <body>
+
+ <div class="header">
+        
+          <div class="hamburger">
+         <span class="bar"></span>
+         <span class="bar"></span>
+         <span class="bar"></span>
+      </div>
+        
+       <img class="logo"  src="logoo/logo3.png" alt="logo">
+     
+      
+   <nav id="navbar">
+      <ul class="nav-links">
+        <li><a href="home.html"> <i class="fa-solid fa-house"></i> HOME</a></li> 
+        <li><a href="discover.html"><i class="fa-solid fa-magnifying-glass"></i> Discover </a></li>       
+      
+         <li><a href="inbox.html" id="msgLink"><i class="fa-solid fa-comment"></i> Messages</a></li>
+        <li><a href="#" id="commentLink"><i class="fa-solid fa-message"></i> Comments</a></li>
+        
+     </nav>
+             <div class="profile-section" id="profileSection" >
+            <a href="profile.html" class="profile-link">
+                <img src="logoo/logo3.png" alt="Profile Picture" class="profile-pic">
+                <span class="username">Username</span>
+            </a>
+        </div>
+
+      </ul>  
  
+       <div class="nav-buttons" id="authButtons">
+  <button class="login-btn" onclick="window.location.href='signin.html'">LogIn</button>
+  <button class="signup-btn" onclick="window.location.href='signup.html'">Sign Up</button>
+  <button class="logout-btn" id="logoutBtn" >Log Out</button>
+       </div>
+
+
+       
+       
+   
+       
+  </div>
+
+
+ <!--
  <div id="navbar-container"></div>
 
 <script>
@@ -25,7 +71,7 @@
       document.getElementById("navbar-container").innerHTML = html;
     });
 </script>
-  
+  -->
 <section class="hero">
   <div class="desc">
     <h1>SWAP what you don’t need, <br> get what you <span>LOVE!</span></h1>
@@ -159,11 +205,12 @@
            <li><a href="#">Home</a></li>
            <li><a href="#">Browse Items</a></li> 
            <li><a href="#">FAQ</a></li>
-            <li><a href="#">Contact</a></li> 
+            <li><a href="contact.html">Contact</a></li> 
           </ul>
          </div> 
          <div class="footer-links"> <p>© 2025 SwapIt. All rights reserved.</p>
            <ul> <li><a href="#">Terms & Conditions</a></li> </ul> </div> </div> </footer>
 
+          <script src="script/navbar.js"></script>
 </body>
 </html>

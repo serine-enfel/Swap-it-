@@ -240,7 +240,7 @@ header {
     justify-content: space-around;
 }
 
-@media (max-width 600px) {
+@media (max-width:600px) {
     header {
         flex-direction: column;
         gap: 10px;

@@ -4,6 +4,7 @@ body {
   padding-top: 100px;
   font-family: 'Segoe UI', Arial, sans-serif;
   margin: 0;
+  padding-bottom: 1230px;
   background: linear-gradient(135deg, #96d4bb, #f0f9ff);
 
 }
@@ -11,16 +12,90 @@ body {
 /* ---------- Search Section ---------- */
 
 .search-section {
-  padding-top: 150px ;
+  padding-top: 150px;
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 10px;
-  padding: 30px ;
+  gap: 15px;
+  flex-wrap: wrap;           /* Important: allows wrapping on small screens */
+  padding: 30px 20px;
+  background: transparent;  /* or your background */
 }
 
+.search-section {
+  padding-top: 150px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  padding: 30px 20px;
+  background: transparent;
+}
+
+.category-select-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.select-label {
+  color: #2e7d32;
+  font-weight: 600;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+/* MAIN DROPDOWN STYLES – ONLY ONE PLACE! */
+.category-select {
+  height: 48px;
+  padding: 12px 20px;
+  border: 1px solid #ccc;
+  border-radius: 30px;
+  font-size: 16px;
+  outline: none;
+  background: white;
+  color: #333;
+  cursor: pointer;
+  min-width: 200px;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%232e7d32' viewBox='0 0 16 16'%3E%3Cpath d='M8 11l-5-5h10l-5 5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 15px center;
+  background-size: 12px;
+  transition: all 0.3s ease;
+}
+
+/* HOVER (white background) */
+.category-select:hover {
+  border-color: #2e7d32;
+  box-shadow: 0 0 10px rgba(46, 125, 50, 0.3);
+}
+
+/* WHEN A CATEGORY IS SELECTED → SOLID GREEN + WHITE TEXT */
+.category-select.green-active {
+  background-color: #2e7d32 !important;
+  color: white !important;
+  border-color: #2e7d32 !important;
+}
+
+/* THE DROPDOWN LIST (options) → GREEN WITH WHITE TEXT */
+.category-select option {
+  background-color: #2e7d32;
+  color: white;
+  padding: 10px;
+}
+
+.category-select option:hover {
+  background-color: #1b5e20 !important;
+}
+
+/* Your existing input & button (keep unchanged) */
 .search-section input {
+  height: 48px;
   width: 60%;
+  max-width: 400px;
   padding: 12px 20px;
   border: 1px solid #ccc;
   border-radius: 30px;
@@ -29,28 +104,31 @@ body {
 }
 
 .search-btn {
+  height: 48px;
   background-color: #2E7D32;
-   
   color: white;
   border: none;
   border-radius: 30px;
-  padding: 12px 25px;
+  padding: 0 30px;
   cursor: pointer;
   font-size: 16px;
+  font-weight: 600;
   transition: background-color 0.3s;
 }
 
 .search-btn:hover {
-  filter: brightness(1.5);
-
+  background-color: #1b5e20;
 }
 
 /* ---------- Items Grid ---------- */
 .items-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  /*grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));*/
+  grid-template-columns: repeat(auto-fill, minmax(220px, 280px));
   gap: 25px;
   padding: 0 40px 40px;
+  justify-content: center;
+  
 }
 
 .item-card {
@@ -79,6 +157,9 @@ body {
 .item-card h3 {
   font-size: 18px;
   margin: 10px 0 5px;
+}
+.item-card.hidden {
+  display: none !important;
 }
 
 

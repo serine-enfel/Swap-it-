@@ -7,9 +7,51 @@
     <title>Profile</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="profile.css" />
+   <link rel="stylesheet" href="styles/navbar.css">
 </head>
 
 <body>
+         <div class="header">
+        
+          <div class="hamburger">
+         <span class="bar"></span>
+         <span class="bar"></span>
+         <span class="bar"></span>
+      </div>
+        
+       <img class="logo"  src="logoo/logo3.png" alt="logo">
+     
+      
+   <nav id="navbar">
+      <ul class="nav-links">
+        <li><a href="home.html"> <i class="fa-solid fa-house"></i> HOME</a></li> 
+        <li><a href="#"><i class="fa-solid fa-magnifying-glass"></i> Discover </a></li>       
+      
+         <li><a href="inbox.html" id="msgLink"><i class="fa-solid fa-comment"></i> Messages</a></li>
+        <li><a href="#" id="commentLink"><i class="fa-solid fa-message"></i> Comments</a></li>
+        
+     </nav>
+             <div class="profile-section" id="profileSection" >
+            <a href="profile.html" class="profile-link">
+                <img src="logoo/logo3.png" alt="Profile Picture" class="profile-pic">
+                <span class="username">Username</span>
+            </a>
+        </div>
+
+      </ul>  
+ 
+       <div class="nav-buttons" id="authButtons">
+  <button class="login-btn" onclick="window.location.href='signin.html'">LogIn</button>
+  <button class="signup-btn" onclick="window.location.href='signup.html'">Sign Up</button>
+  <button class="logout-btn" id="logoutBtn" >Log Out</button>
+       </div>
+
+       
+       
+   
+       
+  </div>
+
     <header>
         <div class="left-header">
             <h1 id="profile-title"></h1>
@@ -76,6 +118,7 @@
 
     <script src="https://kit.fontawesome.com/a2d9a66b93.js" crossorigin="anonymous"></script>
     <script src="profile.js"></script>
+    <script src="script/navbar.js"></script>
 </body>
 
 </html>
