@@ -49,3 +49,28 @@ lastMessages.forEach(msg => {
   }
 });
 
+const container = document.querySelectorAll('.inboxBox');
+
+
+container.forEach(box => {
+    const deleteBtn = box.querySelector('.delete'); // grab the delete link
+    if (!deleteBtn) return; // skip if it doesn't exist
+
+    deleteBtn.addEventListener('click', (e) => {
+        e.preventDefault(); // prevent page jump
+        box.remove(); // remove the inbox box
+        checkempty();
+    });
+});
+
+
+
+
+
+function checkempty() {
+    const inboxes = document.querySelectorAll('.inboxBox'); // get current inboxes
+    if (inboxes.length === 0) {
+        document.querySelector('.inboxes').innerHTML = "<p class=\"noinbox\">No inbox yet!</p>";
+
+    }
+}

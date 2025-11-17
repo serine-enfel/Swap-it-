@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>View Details</title>
+  <link rel="icon" href="logoo/logo1.png">
+  <link rel="stylesheet" href="learnmore.css">
+  <link rel="stylesheet" href="styles/navbar.css">
+</head>
+
+<body>
+<header>
+<div class="header">
+        
+          <div class="hamburger">
+         <span class="bar"></span>
+         <span class="bar"></span>
+         <span class="bar"></span>
+      </div>
+        
+       <img class="logo"  src="logoo/logo3.png" alt="logo">
+     
+      
+   <nav id="navbar">
+      <ul class="nav-links">
+        <li><a href="#"> <i class="fa-solid fa-house"></i> HOME</a></li> 
+        <li><a href="#"><i class="fa-solid fa-magnifying-glass"></i> Discover </a></li>       
+        <li><a href="#"><i class="fa-solid fa-right-left"></i>   Swap</a></li>
+        <li><a href="inbox.html"><i class="fa-solid fa-comment"></i> Messages</a></li>
+        <li><a href="#"><i class="fa-solid fa-message"></i> Comments</a></li>
+        
+       
+      </ul>  
+  </nav>
+       <div class="nav-buttons">
+  <button class="btn" onclick="window.location.href='signin.html'">LogIn</button>
+  <button class="btn" onclick="window.location.href='signup.html'">Sign Up</button>
+       </div>
+
+       
+       
+   
+       
+  </div>
+
+
+</header>
+
+  <main>
+    <div class="container">
+      <!-- Left box -->
+      <div class="image-box">
+        <img src="pictures used/vintage digital camera.jfif" alt="Vintage Camera">
+        <h2>Vintage Camera</h2>
+      </div>
+
+      <!-- Right box -->
+      <div class="details-box">
+        <h2>Vintage Camera</h2>
+        <p class="subtitle">Manual lens, great condition</p>
+
+        <div class="owner-info">
+          <img src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg" alt="Owner">
+          <p> Owned by <strong>Madison Lee</strong></p>
+          <br>
+          <p><strong>location:</strong> Algiers</p>
+        </div>
+
+        <p class="description">
+          A digital camera, used about 1500 clicks, model Canon 2019, very good state.
+        </p>
+
+        <div class="preferences">
+          <h3>Owner’s Preferences:</h3>
+          <div class="buttons">
+            <button>Another Camera</button>
+            <button>Gardening Tools</button>
+            <button>Art Supplies</button>
+          </div>
+        </div>
+
+        <button id="proposeSwapBtn" class="swap-button">Propose Swap</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- SWAP MODAL -->
+  <div id="swapModal" class="swap-modal">
+    <div class="swap-modal-content">
+      <div class="swap-window-controls">
+        <span class="swap-control-dot swap-dot-close"></span>
+        <span class="swap-control-dot swap-dot-minimize"></span>
+        <span class="swap-control-dot swap-dot-maximize"></span>
+      </div>
+
+      <div class="swap-modal-header">
+        <h2>You are proposing a swap for Vintage Camera</h2>
+      </div>
+
+      <div class="swap-owner-info">
+        <div class="swap-owner-avatar">
+          <img src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg" alt="madison">
+        </div>
+        <div class="swap-owner-details">
+          <p class="swap-owner-label">Owned by</p>
+          <p class="swap-owner-name">Madison Lee</p>
+        </div>
+        <div class="swap-item-image">
+          <img src="pictures used/vintage digital camera.jfif" alt="item" class="swap-camera-icon">
+        </div>
+      </div>
+
+
+
+      <!--the modal -->>
+      <div class="swap-selection-section">
+        <h3>Select Your Items to Swap</h3>
+        <p class="swap-selection-hint">You can select multiple items</p>
+        <div class="swap-items-grid">
+          <div class="swap-item-card" data-item="1">
+            <div class="swap-item-image-container">
+              <img src="pictures used/1985 Embroidery Baseball Caps Hip-hop Sunscreen Hats Man Women Outdoor Sports.jfif" alt="cap" class="swap-item-icon">
+            </div>
+            <div class="swap-item-name">Cap</div>
+            <div class="swap-checkmark"> &#10003;</div>
+          </div>
+          <div class="swap-item-card" data-item="2">
+            <div class="swap-item-image-container">
+              <img src="pictures used/Gold Stainless Steel Sun Charm Necklace - 20 Inch Chain - Etsy.jfif" alt="Necklace" class="swap-item-icon">
+            </div>
+            <div class="swap-item-name">Necklace</div>
+            <div class="swap-checkmark"> &#10003;</div>
+          </div>
+          <div class="swap-item-card" data-item="3">
+            <div class="swap-item-image-container">
+              <img src="pictures used/Es ist wieder soweit_ unser fetter Adidas….jfif" alt="hoddies" class="swap-item-icon">
+            </div>
+            <div class="swap-item-name">Adidas Hoodie</div>
+            <div class="swap-checkmark"> &#10003;</div>
+          </div>
+          <div class="swap-item-card" data-item="4">
+            <div class="swap-item-image-container">
+              <img src="pictures used/Fleece Streetwear Zip Hoodie - Ash _ L.jfif" alt="Hoodie" class="swap-item-icon">
+            </div>
+            <div class="swap-item-name">Fleece Hoodie</div>
+            <div class="swap-checkmark"> &#10003;</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="swap-modal-footer">
+        <button id="cancelBtn" class="swap-btn swap-btn-cancel">Cancel</button>
+        <button id="confirmSwapBtn" class="swap-btn swap-btn-confirm">Propose Swap</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS MODAL -->
+  <div id="successModal" class="swap-modal">
+    <div class="swap-modal-content swap-success-content">
+      <div class="swap-success-icon"> &#10003;</div>
+      <h2>Swap Proposed Successfully!</h2>
+      <p>Your swap proposal has been sent</p>
+      <button id="successOkBtn" class="swap-btn swap-btn-confirm">OK</button>
+    </div>
+  </div>
+
+  <script src="proposeswap.js"></script>
+</body>
+</html>

@@ -15,29 +15,15 @@ window.addEventListener('DOMContentLoaded',()=>{
      const messageArea = document.querySelector('.messageArea');
     messagesContainer = document.querySelector('.messagesContainer');
 
-  sendBtn.addEventListener('click', () => {
-    const text = messageArea.value.trim();
-    if (!text) return;
-    const now = new Date();
-    const timeStr = now.getHours().toString().padStart(2, '0') + ':' +
-                    now.getMinutes().toString().padStart(2, '0');
+  sendBtn.addEventListener('click', sendmessage);
 
-    // Create message element
-    const msgDiv = document.createElement('div');
-    msgDiv.classList.add('messageSent');
-    msgDiv.innerHTML = `
-      <p class="messageText sent">${text}</p>
-      <span class="messagedTime">${timeStr}</span>
-    `;
-    messagesContainer.appendChild(msgDiv);
-
-    //to scroll to buttom
-    messagesContainer.scrollTop = messagesContainer.scrollHeight;
-
-    messageArea.value = '';
-
-  });
+    messageArea.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') { // Enter key pressed
+    e.preventDefault(); // prevent newline
+    sendmessage();
+  }
 });
+
 
 //sendimg images
 
@@ -72,3 +58,28 @@ imageInput.addEventListener('change', () => {
   // Reset input so same image can be selected again
   imageInput.value = "";
 });
+
+
+function sendmessage(){
+
+ const text = messageArea.value.trim();
+    if (!text) return;
+    const now = new Date();
+    const timeStr = now.getHours().toString().padStart(2, '0') + ':' +
+                    now.getMinutes().toString().padStart(2, '0');
+
+    // Create message element
+    const msgDiv = document.createElement('div');
+    msgDiv.classList.add('messageSent');
+    msgDiv.innerHTML = `
+      <p class="messageText sent">${text}</p>
+      <span class="messagedTime">${timeStr}</span>
+    `;
+    messagesContainer.appendChild(msgDiv);
+
+    //to scroll to buttom
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+    messageArea.value = '';
+
+  }});

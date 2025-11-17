@@ -86,6 +86,7 @@ span {
   grid-template-columns: 1fr 1fr;
   column-gap: 1em;
   row-gap: 2em;
+
 }
 
 .inboxBox {
@@ -106,6 +107,14 @@ span {
 box-shadow: 0 8px 16px rgba(13, 53, 98, 0.5);
   transform: scale(1.01);
   z-index: 50;
+}
+.noinbox{
+  align-content: center;
+  color: #8a8989;
+  font-size: 30px;
+  font-weight: bold;
+  text-align: center;
+  grid-column: span 2;
 }
 
 /* ================= PROFILE PIC ================= */
@@ -153,6 +162,7 @@ box-shadow: 0 8px 16px rgba(13, 53, 98, 0.5);
     object-fit: cover;
     display: inline-block;
 }
+
 
 /* ================= INBOX INFO ================= */
 .inboxInfoSpace {
