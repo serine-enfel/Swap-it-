@@ -59,25 +59,30 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 
+//disable the button 
+
+
+
+
 
 
 document.addEventListener('DOMContentLoaded', function () {
-  const isLoggedIn = false;   // ← change to true to test logged-in
 
-  // When real login is ready, replace the line above with:
-  // const isLoggedIn = localStorage.getItem('userLoggedIn') === 'true';
+    // Change this to true when user logs in
+    const isLoggedIn = localStorage.getItem('userLoggedIn') === 'true';
+    // For testing right now:
+    // const isLoggedIn = false;
 
-  document.querySelectorAll('.propose-swap-btn[data-requires-login="true"]').forEach(btn => {
+    const btn = document.getElementById('proposeSwapBtn');
+
     if (!isLoggedIn) {
-      btn.classList.add('disabled');
-      btn.disabled = true;
-      btn.style.pointerEvents = 'auto';   // still allows our custom click
+        // Make it look disabled and grey
+        btn.classList.add('disabled-swap');
+        btn.disabled = true;
 
-      btn.addEventListener('click', function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        alert('You need to create a profile and log in to propose a swap!');
-      });
+    } else {
+        // User is logged in → make sure it's fully enabled
+        btn.classList.remove('disabled-swap');
+        btn.disabled = false;
     }
-  });
 });

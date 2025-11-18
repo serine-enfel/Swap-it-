@@ -5,12 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>View Details</title>
   <link rel="icon" href="logoo/logo1.png">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+   <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
   <link rel="stylesheet" href="learnmore.css">
   <link rel="stylesheet" href="styles/navbar.css">
 </head>
 
 <body>
-<header>
+  
 <div class="header">
         
           <div class="hamburger">
@@ -24,28 +31,35 @@
       
    <nav id="navbar">
       <ul class="nav-links">
-        <li><a href="#"> <i class="fa-solid fa-house"></i> HOME</a></li> 
-        <li><a href="#"><i class="fa-solid fa-magnifying-glass"></i> Discover </a></li>       
-        <li><a href="#"><i class="fa-solid fa-right-left"></i>   Swap</a></li>
-        <li><a href="inbox.html"><i class="fa-solid fa-comment"></i> Messages</a></li>
-        <li><a href="#"><i class="fa-solid fa-message"></i> Comments</a></li>
+        <li><a href="home.html"> <i class="fa-solid fa-house"></i> HOME</a></li> 
+        <li><a href="discover.html"><i class="fa-solid fa-magnifying-glass"></i> Discover </a></li>       
+      
+         <li><a href="inbox.html" id="msgLink"><i class="fa-solid fa-comment"></i> Messages</a></li>
+        <li><a href="comments.html" id="commentLink"><i class="fa-solid fa-message"></i> Comments</a></li>
+         <li><a href="contact.html" id="contavttLink"><i class="fa-solid fa-phone"></i> Contact</a></li>    
         
-       
+     </nav>
+             <div class="profile-section" id="profileSection" >
+            <a href="profile.html" class="profile-link">
+                <img src="logoo/logo3.png" alt="Profile Picture" class="profile-pic">
+                <span class="username">Username</span>
+            </a>
+        </div>
+
       </ul>  
-  </nav>
-       <div class="nav-buttons">
-  <button class="btn" onclick="window.location.href='signin.html'">LogIn</button>
-  <button class="btn" onclick="window.location.href='signup.html'">Sign Up</button>
+ 
+       <div class="nav-buttons" id="authButtons">
+  <button class="login-btn" onclick="window.location.href='signin.html'">LogIn</button>
+  <button class="signup-btn" onclick="window.location.href='signup.html'">Sign Up</button>
+  <button class="logout-btn" id="logoutBtn" >Log Out</button>
        </div>
+
 
        
        
    
        
   </div>
-
-
-</header>
 
   <main>
     <div class="container">
@@ -167,5 +181,6 @@
   </div>
 
   <script src="proposeswap.js"></script>
+   <script src="script/navbar.js"></script>
 </body>
 </html>
