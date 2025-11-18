@@ -51,8 +51,8 @@ body {
 }
 
 /* ================= PROFILE PIC ================= */
-.profilePic {
-  display: flex;
+.messageProfilepic {
+  /*display: flex;
   justify-content: center;
   flex-direction: column;
   width: 40px;
@@ -61,8 +61,16 @@ body {
   background-color: rgb(104, 252, 178);
   font-size: 21px;
   border: none;
-  border-radius: 12px;
+  border-radius: 12px;*/
+  width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 3px solid #76a289;
+    object-fit: cover;
+    display: inline-block;
+  
 }
+
 
 /* ================= RECEIVER STATUS ================= */
 .recieverStatus {
@@ -142,16 +150,18 @@ body {
   display: flex;
   position: fixed;
   flex-direction: row;
+  align-items: center;
   position: fixed;
   bottom: 0;
   right: 0;
   left: 0;
   background-color: #013c31;
+  max-height: fit-content;
+  max-height: fit-content;
 }
-
 .messageArea {
-  width: 100%;
-  height: 40px;
+  width: 90%;
+  height: 100%;
   align-self: center;
   border: none;
   border-radius: 20px;
@@ -162,8 +172,30 @@ body {
   padding-left: 20px;
   padding-right: 20px;
   margin: 7px;
+  
+}
+.imageUploadBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-left: 5px;
+  cursor: pointer;
+  border-radius: 50%;
 }
 
+.imageIcon {
+  width: 37px;
+  height: 37px;
+}
+.sentImage {
+  max-width: 200px;
+  max-height: 200px;
+  border-radius: 12px;
+  margin: 5px 10px;
+  object-fit: cover;
+}
 .messageArea:focus {
   outline: none;
 }
@@ -175,7 +207,7 @@ body {
   align-items: center;
   justify-content: center;
   border-radius: 50px;
-  margin: 5px;
+  margin: 6px;
   cursor: pointer;
   align-self: center;
   border: none;
@@ -206,7 +238,7 @@ body {
   display: none; 
   position: absolute;
   right: -42px;
-  background-color: #b6f8c6;
+  background-color: #dfffe6;
   min-width: 250px;
   border: 1px solid #ccc;
   border-radius: 10px;
@@ -220,10 +252,11 @@ body {
 }
 
 .swapItem {
-  background-image: linear-gradient(45deg, rgb(77, 187, 178), rgb(113, 240, 145));
+  background-image: linear-gradient(45deg, rgb(177, 253, 246), rgb(152, 202, 164));
   padding: 8px;
   margin-bottom: 5px;
   border-radius: 8px;
+  border : 1px solid black;
 }
 
 .swapInfo p {
@@ -264,6 +297,8 @@ body {
 
 .messagesContainer{
   margin-top: 100px;
+  overflow-y: auto;
+  
 }
 
 .messageReceived{
@@ -301,6 +336,7 @@ border-bottom-left-radius: 17px;
   border-bottom-right-radius: 17px;
   border-top-left-radius: 2px;
   border-top-right-radius: 17px;
+  
 }
 .sent{
   border-bottom-left-radius: 17px;

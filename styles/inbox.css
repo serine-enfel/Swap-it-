@@ -40,11 +40,11 @@ span {
 /* ================= SEARCH BAR ================= */
 .inboxSearch {
   margin-top: 25px;
-  padding: 0.2em;
+  padding: 10px;
   display: flex;
   align-items: center;
   border: solid 1px grey;
-  border-radius: 7px;
+  border-radius: 30px;
   cursor: pointer;
   margin-bottom: 30px;
 }
@@ -75,17 +75,18 @@ span {
 }
 
 /* ================= INBOX LINKS & BOXES ================= */
-.inboxLink {
+/*.inboxLink {
   text-decoration: none; /* remove underline */
-  color: inherit;        /* keep text colors same */
-  display: block;        /* make whole box clickable */
+ /* color: inherit;        /* keep text colors same *
+  display: block;        /* make whole box clickable *
 }
-
+*/
 .inboxes {
   display: grid;
   grid-template-columns: 1fr 1fr;
   column-gap: 1em;
   row-gap: 2em;
+
 }
 
 .inboxBox {
@@ -94,19 +95,57 @@ span {
   display: flex;
   flex-direction: row;
   column-gap: 10px;
-  padding: 20px;
-  cursor: pointer;
-  transition: transform 0.2s ease;
+  padding: 13px;
+  transition: transform 0.1s ease;
+  position: relative;
+  height: fit-content;
+  
+  
 }
 
 .inboxBox:hover {
-  box-shadow: -10px 10px 10px rgb(188, 250, 188);
-  transform: translate(12px);
+box-shadow: 0 8px 16px rgba(13, 53, 98, 0.5);
+  transform: scale(1.01);
+  z-index: 50;
+}
+.noinbox{
+  align-content: center;
+  color: #8a8989;
+  font-size: 30px;
+  font-weight: bold;
+  text-align: center;
+  grid-column: span 2;
 }
 
 /* ================= PROFILE PIC ================= */
-.profilePic {
+.profilePicSpace{
   display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.gochat{
+  width: 100%;
+  padding: 5px 0;
+  height: auto;
+  border-radius: 40px;
+  line-height: 30px;
+  border: none;
+  font-weight: 400;
+  font-size: 1.1rem;
+  color: #eaf3ef;
+
+  background-image: linear-gradient(45deg, #76fc93, #095A09);
+  transition: transform 0.2s ease;
+}
+.gochat:hover {
+    transform: scale(1.03);
+    filter: brightness(1.1);
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2)
+}
+
+.inboxProfilePic {
+  /*display: flex;
   justify-content: center;
   flex-direction: column;
   width: 40px;
@@ -115,14 +154,22 @@ span {
   background-color: rgb(104, 252, 178);
   font-size: 21px;
   border: none;
-  border-radius: 12px;
+  border-radius: 12px;*/
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 3px solid #76a289;
+    object-fit: cover;
+    display: inline-block;
 }
+
 
 /* ================= INBOX INFO ================= */
 .inboxInfoSpace {
   display: flex;
   flex-direction: column;
   width: 87%;
+  row-gap: 7px;
 }
 
 .inboxPersonName {
@@ -162,6 +209,7 @@ span {
 .messageTime,
 .lastmessage {
   color: grey;
+  padding: 0;
   
 }
 .messageTime{
@@ -170,7 +218,7 @@ align-self: center;
 
 .lastmessage {
   font-size: 17px;
-  padding-top: 5px;
+  padding-top: 0px;
 }
 
 /* ================= STATUS ================= */
@@ -203,9 +251,10 @@ align-self: center;
   background-color: #96d4bb;
   padding: 0.1em;
   border: solid 1px gray;
-  margin: 1em 0;
+  margin: 0;
   border-radius: 12px;
   position: relative;
+  
 }
 
 .itemsOfSwap {
@@ -229,23 +278,34 @@ align-self: center;
   margin-bottom: 0;
   color: #013c31;
   font-weight: bold;
+
 }
 
 .swapIcon-container {
   align-content: center;
   flex: 1;
+  display: flex;
+  
+  justify-content: center;
+
 }
 
-.swapIcon {
+.swapIcon
+ {
   text-align: center;
-  height: 40px;
+  height: fit-content;
+  width: fit-content;
+  align-self: center;
   border: none;
-  border-radius: 13px;
+  border-radius: 11px;
   font-size: 25px;
   font-weight: bold;
+  padding-left: 5px;
+  padding-right: 5px;
   background-image: linear-gradient(45deg, rgb(7, 87, 11), rgb(112, 160, 105));
   box-shadow: 0px 0px 7px rgb(127, 128, 127);
 }
+
 
 /* ================= DETAILS DROPDOWN ================= */
 details summary {
@@ -254,6 +314,7 @@ details summary {
   padding-left: 5px;
   margin-top: 0px;
   color: #555;
+  position: relative;
 }
 
 .moreSwapsList {
@@ -262,21 +323,66 @@ details summary {
   left: 0;
   background: #96d4bb;
   border: 1px solid #ccc;
-  padding: 10px;
+  padding: 9px;
   width: 95%;        
   display: none;     /* hidden by default */
   box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-  z-index: 10;       /* above everything */
+  z-index: 100;       /* above everything */
 
   
-  max-height: 150px; /*limiting height*/
+  max-height: 90px; /*limiting height*/
   overflow-y: auto;  /*to scroll down*/
 }
 
 .moreSwaps[open] .moreSwapsList {
   display: block;
+  z-index: 100;
+}
+.meatballMenu {
+
+  display: flex;
+  flex-direction: row;
+  column-gap: 4px;
+  cursor: pointer;
+  align-self: center;
+  height: 10px;
+}
+.meatballMenu
+
+.dot {
+
+  width: 4px;
+  height: 4px;
+  border-radius: 20px;
+  background-color: #34495e;
+
+
+}
+.statusAndMenu{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
 }
 
+.inboxdropDownList{
+  position: absolute;
+  display: none;
+  flex-direction: column;
+  width: fit-content;
+  border: 1px solid black;
+ background-color: #edfcf7;
+  bottom: 43px;
+  right: -10px;
+  z-index: 100;
+}
+.inboxdropDownList.show{
+  display: flex;
+}
+.inboxdropDownitem{
+  text-decoration: none;
+padding: 0.4rem;
+border-bottom: 1px solid #013c31;
+color: black;}
 /* ================= MEDIA QUERIES ================= */
 @media (max-width: 600px) {
   .inboxes {
