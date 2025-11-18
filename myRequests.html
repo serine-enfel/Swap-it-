@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SwapIt | Pending Requests</title>
+  <link rel="stylesheet" href="styles/navbar.css">
+  <link rel=" stylesheet" href="styles/myRequests.css">
+</head>
+
+<body>
+<div class="header">
+        
+          <div class="hamburger">
+         <span class="bar"></span>
+         <span class="bar"></span>
+         <span class="bar"></span>
+      </div>
+        
+       <img class="logo"  src="logoo/logo3.png" alt="logo">
+     
+      
+   <nav id="navbar">
+     <ul class="nav-links">
+        <li><a href="companyDashborad.html"> <i class="fa-solid fa-house"></i> HOME</a></li> 
+        <li><a href="myListings.html"><i class="fa-solid fa-magnifying-glass"></i> My Listings </a></li>       
+         <li><a href="myRequests.html"><i class="fa-solid fa-magnifying-glass"></i> My Requests </a></li>
+         <li><a href="inbox.html" id="msgLink"><i class="fa-solid fa-comment"></i> Messages</a></li>
+        <li><a href="#" id="commentLink"><i class="fa-solid fa-message"></i> Comments</a></li>
+         <li><a href="contact.html" id="contavttLink"><i class="fa-solid fa-phone"></i> Contact</a></li>    
+      </ul>
+  </nav>
+             <div class="profile-section" id="profileSection" >
+               <a href="profile.html" class="profile-link">
+                <img src="logoo/logo3.png" alt="Profile Picture" class="profile-pic">
+                <span class="username">Username</span>
+             </a>
+                 </div>
+
+       
+ 
+       <div class="nav-buttons" id="authButtons">
+  <button class="login-btn" onclick="window.location.href='signin.html'">LogIn</button>
+  <button class="signup-btn" onclick="window.location.href='signup.html'">Sign Up</button>
+  <button class="logout-btn" id="logoutBtn" >Log Out</button>
+       </div>
+
+   
+       
+  </div>
+
+  
+  <section class="intro">
+    <h1 class="intro-text">Pending Requests</h1>
+    <p class="intro-text">Manage all incoming and outgoing requests from your trading partners in one place.</p>
+  </section>
+
+  <main>
+    <div class="tabs">
+      <button class="tab active" id="sentTab">📤 Sent Requests</button>
+      <button class="tab" id="receivedTab">📥 Received Requests</button>
+    </div>
+
+    <!-- SENT -->
+    <div id="sentRequests" class="requests-container">
+      <div class="request-card" data-company="EcoThreads Co." data-item="50kg Cotton Waste" data-date="28 Oct 2025" data-status="Pending" data-image="https://source.unsplash.com/400x250/?cotton">
+        <div class="request-info">
+          <h3>Request to: EcoThreads Co.</h3>
+          <p><strong>Item:</strong> 50kg Cotton Waste</p>
+          <p><strong>Date Sent:</strong> 28 Oct 2025</p>
+          <p><strong>Status:</strong> Pending</p>
+        </div>
+        <div class="request-actions">
+          <button class="btn btn-view">View</button>
+          <button class="btn btn-reject">Cancel</button>
+        </div>
+      </div>
+
+      <div class="request-card" data-company="FiberFuture Ltd." data-item="100kg Polyester Shreds" data-date="30 Oct 2025" data-status="Awaiting response" data-image="https://source.unsplash.com/400x250/?polyester">
+        <div class="request-info">
+          <h3>Request to: FiberFuture Ltd.</h3>
+          <p><strong>Item:</strong> 100kg Polyester Shreds</p>
+          <p><strong>Date Sent:</strong> 30 Oct 2025</p>
+          <p><strong>Status:</strong> Awaiting response</p>
+        </div>
+        <div class="request-actions">
+          <button class="btn btn-view">View</button>
+          <button class="btn btn-reject">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RECEIVED -->
+    <div id="receivedRequests" class="requests-container" style="display:none;">
+      <div class="request-card" data-company="GreenWear Ltd." data-item="30kg Fabric Scraps" data-date="29 Oct 2025" data-status="Pending" data-image="https://source.unsplash.com/400x250/?fabric">
+        <div class="request-info">
+          <h3>Request from: GreenWear Ltd.</h3>
+          <p><strong>Item:</strong> 30kg Fabric Scraps</p>
+          <p><strong>Date Received:</strong> 29 Oct 2025</p>
+          <p><strong>Status:</strong> Pending</p>
+        </div>
+        <div class="request-actions">
+          <button class="btn btn-view">View</button>
+          <button class="btn btn-accept">Accept</button>
+          <button class="btn btn-reject">Reject</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <h3>SwapIt — Eco. Trade. Evolve.</h3>
+    <p>Building a cleaner circular economy, one connection at a time.</p>
+  </footer>
+
+  <!-- ====== MODAL ====== -->
+  <div class="modal" id="requestModal">
+    <div class="modal-content">
+      <span class="close-btn">&times;</span>
+      <h2 id="modalCompany"></h2>
+      <img id="modalImage" src="" alt="Request Image">
+      <p><strong>Item:</strong> <span id="modalItem"></span></p>
+      <p><strong>Date:</strong> <span id="modalDate"></span></p>
+      <p><strong>Status:</strong> <span id="modalStatus"></span></p>
+      <button class="btn btn-accept" style="margin-top:1rem;">Mark as Completed</button>
+    </div>
+  </div>
+
+  <script>
+    const sentTab = document.getElementById("sentTab");
+    const receivedTab = document.getElementById("receivedTab");
+    const sentContainer = document.getElementById("sentRequests");
+    const receivedContainer = document.getElementById("receivedRequests");
+
+    sentTab.addEventListener("click", () => {
+      sentTab.classList.add("active");
+      receivedTab.classList.remove("active");
+      sentContainer.style.display = "grid";
+      receivedContainer.style.display = "none";
+    });
+
+    receivedTab.addEventListener("click", () => {
+      receivedTab.classList.add("active");
+      sentTab.classList.remove("active");
+      receivedContainer.style.display = "grid";
+      sentContainer.style.display = "none";
+    });
+
+    // === MODAL HANDLER ===
+    const modal = document.getElementById("requestModal");
+    const modalCompany = document.getElementById("modalCompany");
+    const modalItem = document.getElementById("modalItem");
+    const modalDate = document.getElementById("modalDate");
+    const modalStatus = document.getElementById("modalStatus");
+    const modalImage = document.getElementById("modalImage");
+    const closeModal = document.querySelector(".close-btn");
+
+    document.querySelectorAll(".btn-view").forEach(btn => {
+      btn.addEventListener("click", e => {
+        const card = e.target.closest(".request-card");
+        modalCompany.textContent = card.dataset.company;
+        modalItem.textContent = card.dataset.item;
+        modalDate.textContent = card.dataset.date;
+        modalStatus.textContent = card.dataset.status;
+        modalImage.src = card.dataset.image;
+        modal.style.display = "flex";
+      });
+    });
+
+    closeModal.addEventListener("click", () => modal.style.display = "none");
+    window.addEventListener("click", e => {
+      if (e.target === modal) modal.style.display = "none";
+    });
+
+
+     // Small, reliable trigger after DOM loads and on paint to ensure animation runs
+  document.addEventListener('DOMContentLoaded', () => {
+    const intro = document.querySelector('.intro');
+    if (!intro) return;
+    // use requestAnimationFrame to ensure styles are applied before adding class
+    requestAnimationFrame(() => {
+      intro.classList.add('animate');
+    });
+  });
+
+  </script>
+  <script src="script/navbar.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SwapIt | Company Dashboard</title>
+  <link rel="stylesheet" href="styles/navbar.css">
+  <link rel="stylesheet" href="styles/companyDashboard.css">
+</head>
+
+<body>
+ <div class="header">
+        
+          <div class="hamburger">
+         <span class="bar"></span>
+         <span class="bar"></span>
+         <span class="bar"></span>
+      </div>
+        
+       <img class="logo"  src="logoo/logo3.png" alt="logo">
+     
+      
+   <nav id="navbar">
+      <ul class="nav-links">
+        <li><a href="companyDashborad.html"> <i class="fa-solid fa-house"></i> HOME</a></li> 
+        <li><a href="myListings.html"><i class="fa-solid fa-magnifying-glass"></i> My Listings </a></li>       
+         <li><a href="myRequests.html"><i class="fa-solid fa-magnifying-glass"></i> My Requests </a></li>
+         <li><a href="inbox.html" id="msgLink"><i class="fa-solid fa-comment"></i> Messages</a></li>
+        <li><a href="#" id="commentLink"><i class="fa-solid fa-message"></i> Comments</a></li>
+         <li><a href="contact.html" id="contavttLink"><i class="fa-solid fa-phone"></i> Contact</a></li>    
+      </ul>
+     </nav>
+             <div class="profile-section" id="profileSection" >
+               <a href="profile.html" class="profile-link">
+                <img src="logoo/logo3.png" alt="Profile Picture" class="profile-pic">
+                <span class="username">Username</span>
+             </a>
+                 </div>
+
+       
+ 
+       <div class="nav-buttons" id="authButtons">
+  <button class="login-btn" onclick="window.location.href='signin.html'">LogIn</button>
+  <button class="signup-btn" onclick="window.location.href='signup.html'">Sign Up</button>
+  <button class="logout-btn" id="logoutBtn" >Log Out</button>
+       </div>
+
+   
+       
+  </div>
+
+
+  <section class="intro">
+    <h2>Welcome to SwapIt Company Hub </h2>
+    <p>Discover valuable waste exchanges, connect with eco-conscious companies, and turn your waste into wealth!</p>
+  </section>
+
+  <div class="filters">
+    <input type="text" id="search" placeholder="Search for materials..." />
+    <select id="category">
+      <option value="all">All Categories</option>
+      <option value="metal">Metal</option>
+      <option value="plastic">Plastic</option>
+      <option value="paper">Paper</option>
+      <option value="electronics">Electronics</option>
+      <option value="glass">Glass</option>
+      <option value="wood">Wood</option>
+      <option value="organic-waste">Organic Waste</option>
+      <option value="textile">Textile</option>
+    </select>
+  </div>
+
+  <div class="listings" id="listingContainer"></div>
+
+  <div class="add-listing">
+    <button onclick="openAddModal()">+ Add Your Listing</button>
+  </div>
+
+  <!-- Modal for Preview -->
+  <div class="modal" id="previewModal">
+    <div class="modal-content" id="previewContent">
+      <span class="close" onclick="closeModal('previewModal')">&times;</span>
+    </div>
+  </div>
+
+  <!-- Modal for Add Listing -->
+  <div class="modal" id="addModal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('addModal')">&times;</span>
+      <h2>Add New Listing</h2>
+      <input type="text" id="title" placeholder="Title" style="width:100%;margin-bottom:0.5rem;"><br>
+      <input type="text" id="company" placeholder="Company" style="width:100%;margin-bottom:0.5rem;"><br>
+      <input type="text" id="price" placeholder="Price" style="width:100%;margin-bottom:0.5rem;"><br>
+      <input type="text" id="weight" placeholder="Weight" style="width:100%;margin-bottom:0.5rem;"><br>
+      <input type="text" id="img" placeholder="Image URL" style="width:100%;margin-bottom:0.5rem;"><br>
+      <textarea id="desc" placeholder="Description" style="width:100%;height:80px;margin-bottom:1rem;"></textarea>
+      <button onclick="saveListing()">Submit</button>
+    </div>
+  </div>
+
+  <section class="eco-tips">
+  <h2>♻️ Eco Tips for a Greener Future</h2>
+  <div class="tips-container">
+    <div class="tip-card">
+      <h3>Optimize Waste Sorting</h3>
+      <p>Ensure all recyclables are properly separated for easier reuse.</p>
+    </div>
+    <div class="tip-card">
+      <h3>Collaborate Locally</h3>
+      <p>Partner with nearby companies to reduce transport emissions.</p>
+    </div>
+    <div class="tip-card">
+      <h3>Repurpose Creatively</h3>
+      <p>Find innovative ways to reuse materials internally before selling.</p>
+    </div>
+  </div>
+</section>
+
+  <!-- Tips Section -->
+  <section class="tips">
+    <h2>Eco Tips & Impact 🌱</h2>
+    <div class="counters">
+      <div><span id="counter1">0</span>♻️ Listings Shared</div>
+      <div><span id="counter2">0</span>🌍 kg Saved</div>
+      <div><span id="counter3">0</span>🏢 Companies Connected</div>
+    </div>
+  </section>
+
+<footer class="footer">
+  <section class="swap-section">
+  <div class="swap-container">
+    <div class="swap-image">
+      <img src="logoo/logo1.png" alt="SwapIt Logo">
+    </div>
+
+    <div class="swap-text">
+      <h2>Ready to Make a Difference?</h2>
+      <h1>Start Swapping <br>Now  </h1>
+      <p>Join thousands of users who are already making<br>
+      sustainable choices every day.</p>
+    </div>
+  </div>
+</section> 
+    <div class="footer-bottom"> 
+      <div class="footer-socials"> 
+        <h3> Follow Us :</h3> <a href="#" class="facebook"><i class="fab fa-facebook-f"></i></a> 
+        <a href="#" class="instagram"><i class="fab fa-instagram"></i></a> 
+        <a href="#" class="twitter"><i class="fab fa-x-twitter"></i></a> 
+        <a href="#" class="linkedin"><i class="fab fa-linkedin-in"></i></a> 
+      </div> 
+      <div class="footer-links"> <h3>Quick Links :</h3> 
+        <ul>
+           <li><a href="home.html">Home</a></li>
+           <li><a href="discover.html">Browse Items</a></li> 
+           <li><a href="#">FAQ</a></li>
+            <li><a href="contact.html">Contact</a></li> 
+          </ul>
+         </div> 
+         <div class="footer-links"> <p>© 2025 SwapIt. All rights reserved.</p>
+           <ul> <li><a href="#">Terms & Conditions</a></li> </ul> </div> </div> </footer>
+
+  <script src="scripts/companyDashborad.js"></script>
+  <script src="script/navbar.js"></script>
+</body>
+</html>
