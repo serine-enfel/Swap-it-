@@ -23,7 +23,7 @@ signinForm.addEventListener("submit", (event) => {
 
   // Save user type
   localStorage.setItem("userType", userType);
-
+localStorage.setItem("loggedIn", "true");  
   // Redirect to profile page
   window.location.href = "profile.html";
 });
