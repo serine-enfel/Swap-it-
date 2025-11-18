@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SwapIt | Pending Requests</title>
+  <link rel="stylesheet" href="styles/navbar.css">
+  <style>
+    /* ====== GLOBAL ====== */
+    :root {
+      --primary: #013c31;
+      --secondary: #52ab98;
+      --accent: #A8D5BA;
+      --bg-light: #f6fdf9;
+      --text-dark: #013c31;
+      --danger: #d9534f;
+      --shadow: rgba(0,0,0,0.15);
+    }
+
+body {
+      margin: 0;
+      font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+      background: linear-gradient(to left, #F9FBFC, #A8D5BA);
+      color: #013c31;
+      overflow-x: hidden;
+    }
+      /* Intro Section */
+/* base */
+.intro {
+  position: relative;
+  text-align: center;
+  padding: 6rem 2rem;
+  color: #013c31;
+  overflow: hidden;
+}
+
+/* initial state for text */
+.intro .intro-text {
+  opacity: 0;
+  transform: translateY(40px);
+  will-change: transform, opacity;
+}
+
+/* when .animate is added, run the animation */
+.intro.animate .intro-text {
+  animation-name: slideIn;
+  animation-duration: 700ms;
+  animation-timing-function: cubic-bezier(.2,.9,.2,1);
+  animation-fill-mode: forwards; /* keep final state */
+}
+
+/* stagger: h1 first, p after */
+.intro.animate .intro-text:nth-of-type(1) {
+  animation-delay: 0.08s;
+}
+.intro.animate .intro-text:nth-of-type(2) {
+  animation-delay: 0.30s;
+}
+
+/* keyframes */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* optional: respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .intro .intro-text,
+  .intro.animate .intro-text {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+
+
+    /* ====== TABS ====== */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      margin: 2rem 0 1rem;
+      border-bottom: 2px solid rgba(0,0,0,0.1);
+    }
+
+    .tab {
+      padding: 0.9rem 1.7rem;
+      cursor: pointer;
+      border: none;
+      background: none;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      transition: all 0.3s ease;
+    }
+
+    .tab.active {
+      color: var(--primary);
+      border-bottom: 4px solid var(--secondary);
+      transform: scale(1.1);
+    }
+
+    /* ====== REQUEST GRID ====== */
+    .requests-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 2rem;
+      padding: 1rem 2rem 3rem;
+    }
+
+    /* ====== REQUEST CARD ====== */
+    .request-card {
+      background: white;
+      border-radius: 14px;
+      padding: 1.5rem;
+      box-shadow: 0 6px 15px var(--shadow);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .request-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+    }
+
+    .request-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 5px;
+      background: linear-gradient(to right, var(--primary), var(--secondary), var(--accent));
+    }
+
+    .request-info h3 {
+      margin: 0 0 0.5rem;
+      color: var(--primary);
+      font-size: 1.2rem;
+    }
+
+    .request-info p {
+      margin: 0.3rem 0;
+      color: #444;
+      font-size: 0.95rem;
+    }
+
+    .request-actions {
+      margin-top: 1rem;
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.6rem;
+    }
+
+    /* ====== BUTTONS ====== */
+    .btn {
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-view {
+      background-color: #e8f7f3;
+      color: var(--primary);
+    }
+
+    .btn-accept {
+      background-color: var(--secondary);
+      color: white;
+    }
+
+    .btn-reject {
+      background-color: var(--danger);
+      color: white;
+    }
+
+    .btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    /* ====== MODAL ====== */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0; top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.5);
+      backdrop-filter: blur(4px);
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 0.3s ease forwards;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 2rem;
+      border-radius: 14px;
+      width: 90%;
+      max-width: 480px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+      animation: scaleUp 0.4s ease forwards;
+      position: relative;
+    }
+
+    @keyframes scaleUp {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal h2 {
+      color: var(--primary);
+      margin-top: 0;
+    }
+
+    .modal img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 12px; right: 16px;
+      font-size: 1.3rem;
+      color: #999;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+
+    .close-btn:hover {
+      color: var(--primary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: #013c31;
+      background: #e8f6ef;
+      border-top: 2px solid rgba(0,0,0,0.1);
+      font-size: 0.9rem;
+    }
+
+     /* ====== RESPONSIVE ====== */
+
+/* Small devices: smartphones (max-width: 600px) */
+@media (max-width: 600px) {
+  .intro {
+    padding: 4rem 1rem;
+  }
+
+  .intro .intro-text {
+    font-size: 1.6rem; /* smaller heading */
+  }
+
+  .tabs {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .tab {
+    width: 100%;
+    text-align: center;
+    padding: 0.8rem 0;
+    font-size: 1rem;
+  }
+
+  .requests-container {
+    padding: 1rem;
+    gap: 1rem;
+    grid-template-columns: 1fr; /* single column on small screens */
+  }
+
+  .request-card {
+    padding: 1rem;
+  }
+
+  .request-info h3 {
+    font-size: 1.1rem;
+  }
+
+  .request-info p {
+    font-size: 0.9rem;
+  }
+
+  .request-actions {
+    flex-direction: column;
+    gap: 0.5rem;
+    justify-content: center;
+  }
+
+  .modal-content {
+    width: 95%;
+    padding: 1.5rem;
+  }
+}
+
+/* Medium devices: tablets (max-width: 900px) */
+@media (max-width: 900px) {
+  .requests-container {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .intro {
+    padding: 5rem 1.5rem;
+  }
+
+  .intro .intro-text {
+    font-size: 2rem;
+  }
+
+  .tab {
+    font-size: 1rem;
+    padding: 0.7rem 1.2rem;
+  }
+
+  .request-info h3 {
+    font-size: 1.15rem;
+  }
+
+  .request-info p {
+    font-size: 0.95rem;
+  }
+
+  .request-actions {
+    gap: 0.5rem;
+  }
+}
+
+/* Extra small adjustments for very small screens */
+@media (max-width: 400px) {
+  .intro .intro-text {
+    font-size: 1.5rem;
+  }
+
+  .tab {
+    font-size: 0.95rem;
+    padding: 0.6rem;
+  }
+
+  .request-actions .btn {
+    font-size: 0.85rem;
+    padding: 0.4rem 0.8rem;
+  }
+}
+
+
+  </style>
+</head>
+<body>
+<div class="header">
+        
+          <div class="hamburger">
+         <span class="bar"></span>
+         <span class="bar"></span>
+         <span class="bar"></span>
+      </div>
+        
+       <img class="logo"  src="logoo/logo3.png" alt="logo">
+     
+      
+   <nav id="navbar">
+     <ul class="nav-links">
+        <li><a href="companyDashborad.html"> <i class="fa-solid fa-house"></i> HOME</a></li> 
+        <li><a href="myListings.html"><i class="fa-solid fa-magnifying-glass"></i> My Listings </a></li>       
+         <li><a href="myRequests.html"><i class="fa-solid fa-magnifying-glass"></i> My Requests </a></li>
+         <li><a href="inbox.html" id="msgLink"><i class="fa-solid fa-comment"></i> Messages</a></li>
+        <li><a href="#" id="commentLink"><i class="fa-solid fa-message"></i> Comments</a></li>
+         <li><a href="contact.html" id="contavttLink"><i class="fa-solid fa-phone"></i> Contact</a></li>    
+      </ul>
+  </nav>
+             <div class="profile-section" id="profileSection" >
+               <a href="profile.html" class="profile-link">
+                <img src="logoo/logo3.png" alt="Profile Picture" class="profile-pic">
+                <span class="username">Username</span>
+             </a>
+                 </div>
+
+       
+ 
+       <div class="nav-buttons" id="authButtons">
+  <button class="login-btn" onclick="window.location.href='signin.html'">LogIn</button>
+  <button class="signup-btn" onclick="window.location.href='signup.html'">Sign Up</button>
+  <button class="logout-btn" id="logoutBtn" >Log Out</button>
+       </div>
+
+   
+       
+  </div>
+
+  
+  <section class="intro">
+    <h1 class="intro-text">Pending Requests</h1>
+    <p class="intro-text">Manage all incoming and outgoing requests from your trading partners in one place.</p>
+  </section>
+
+  <main>
+    <div class="tabs">
+      <button class="tab active" id="sentTab">📤 Sent Requests</button>
+      <button class="tab" id="receivedTab">📥 Received Requests</button>
+    </div>
+
+    <!-- SENT -->
+    <div id="sentRequests" class="requests-container">
+      <div class="request-card" data-company="EcoThreads Co." data-item="50kg Cotton Waste" data-date="28 Oct 2025" data-status="Pending" data-image="https://source.unsplash.com/400x250/?cotton">
+        <div class="request-info">
+          <h3>Request to: EcoThreads Co.</h3>
+          <p><strong>Item:</strong> 50kg Cotton Waste</p>
+          <p><strong>Date Sent:</strong> 28 Oct 2025</p>
+          <p><strong>Status:</strong> Pending</p>
+        </div>
+        <div class="request-actions">
+          <button class="btn btn-view">View</button>
+          <button class="btn btn-reject">Cancel</button>
+        </div>
+      </div>
+
+      <div class="request-card" data-company="FiberFuture Ltd." data-item="100kg Polyester Shreds" data-date="30 Oct 2025" data-status="Awaiting response" data-image="https://source.unsplash.com/400x250/?polyester">
+        <div class="request-info">
+          <h3>Request to: FiberFuture Ltd.</h3>
+          <p><strong>Item:</strong> 100kg Polyester Shreds</p>
+          <p><strong>Date Sent:</strong> 30 Oct 2025</p>
+          <p><strong>Status:</strong> Awaiting response</p>
+        </div>
+        <div class="request-actions">
+          <button class="btn btn-view">View</button>
+          <button class="btn btn-reject">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RECEIVED -->
+    <div id="receivedRequests" class="requests-container" style="display:none;">
+      <div class="request-card" data-company="GreenWear Ltd." data-item="30kg Fabric Scraps" data-date="29 Oct 2025" data-status="Pending" data-image="https://source.unsplash.com/400x250/?fabric">
+        <div class="request-info">
+          <h3>Request from: GreenWear Ltd.</h3>
+          <p><strong>Item:</strong> 30kg Fabric Scraps</p>
+          <p><strong>Date Received:</strong> 29 Oct 2025</p>
+          <p><strong>Status:</strong> Pending</p>
+        </div>
+        <div class="request-actions">
+          <button class="btn btn-view">View</button>
+          <button class="btn btn-accept">Accept</button>
+          <button class="btn btn-reject">Reject</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <h3>SwapIt — Eco. Trade. Evolve.</h3>
+    <p>Building a cleaner circular economy, one connection at a time.</p>
+  </footer>
+
+  <!-- ====== MODAL ====== -->
+  <div class="modal" id="requestModal">
+    <div class="modal-content">
+      <span class="close-btn">&times;</span>
+      <h2 id="modalCompany"></h2>
+      <img id="modalImage" src="" alt="Request Image">
+      <p><strong>Item:</strong> <span id="modalItem"></span></p>
+      <p><strong>Date:</strong> <span id="modalDate"></span></p>
+      <p><strong>Status:</strong> <span id="modalStatus"></span></p>
+      <button class="btn btn-accept" style="margin-top:1rem;">Mark as Completed</button>
+    </div>
+  </div>
+
+  <script>
+    const sentTab = document.getElementById("sentTab");
+    const receivedTab = document.getElementById("receivedTab");
+    const sentContainer = document.getElementById("sentRequests");
+    const receivedContainer = document.getElementById("receivedRequests");
+
+    sentTab.addEventListener("click", () => {
+      sentTab.classList.add("active");
+      receivedTab.classList.remove("active");
+      sentContainer.style.display = "grid";
+      receivedContainer.style.display = "none";
+    });
+
+    receivedTab.addEventListener("click", () => {
+      receivedTab.classList.add("active");
+      sentTab.classList.remove("active");
+      receivedContainer.style.display = "grid";
+      sentContainer.style.display = "none";
+    });
+
+    // === MODAL HANDLER ===
+    const modal = document.getElementById("requestModal");
+    const modalCompany = document.getElementById("modalCompany");
+    const modalItem = document.getElementById("modalItem");
+    const modalDate = document.getElementById("modalDate");
+    const modalStatus = document.getElementById("modalStatus");
+    const modalImage = document.getElementById("modalImage");
+    const closeModal = document.querySelector(".close-btn");
+
+    document.querySelectorAll(".btn-view").forEach(btn => {
+      btn.addEventListener("click", e => {
+        const card = e.target.closest(".request-card");
+        modalCompany.textContent = card.dataset.company;
+        modalItem.textContent = card.dataset.item;
+        modalDate.textContent = card.dataset.date;
+        modalStatus.textContent = card.dataset.status;
+        modalImage.src = card.dataset.image;
+        modal.style.display = "flex";
+      });
+    });
+
+    closeModal.addEventListener("click", () => modal.style.display = "none");
+    window.addEventListener("click", e => {
+      if (e.target === modal) modal.style.display = "none";
+    });
+
+
+     // Small, reliable trigger after DOM loads and on paint to ensure animation runs
+  document.addEventListener('DOMContentLoaded', () => {
+    const intro = document.querySelector('.intro');
+    if (!intro) return;
+    // use requestAnimationFrame to ensure styles are applied before adding class
+    requestAnimationFrame(() => {
+      intro.classList.add('animate');
+    });
+  });
+
+  </script>
+  <script src="script/navbar.js"></script>
+</body>
+</html>
