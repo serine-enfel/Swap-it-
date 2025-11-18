@@ -54,6 +54,6 @@ document.addEventListener("DOMContentLoaded", () => {
     // logout event
     logoutBtn.addEventListener("click", () => {
         localStorage.removeItem("loggedIn");
-        location.reload();
+        window.location.href = "home.html";
     });
 });

@@ -142,9 +142,9 @@ padding-bottom: 3px;
 
 .profile-pic {
  
-  height: 40px;
+  height: 35px;
   border-radius: 50%;
-  width: 3vw;
+  width: 35px;
   
   border: 2px solid #fff;
   transition: transform 0.2s ease;
@@ -168,7 +168,7 @@ padding-bottom: 3px;
      
 }
 
-button {
+.nav-buttons button {
   display: inline-block; 
    padding: 0.6vw 1.2vw; 
   background-color: #146d50; 
@@ -184,13 +184,13 @@ button {
 }
 
 
-button:hover {
+.nav-buttons button:hover {
   background-color: #27677b;
   transform: translateY(-2px) scale(1.24);
 }
 
 
-button:active {
+.nav-buttons button:active {
   transform: translateY(-5px) scale(1.1);  
   box-shadow: 0 6px 14px rgba(71, 160, 178, 0.653);
 }
@@ -217,7 +217,7 @@ button:active {
      left: -100%;
      top:68px;
      gap:0;
-     width: 18%;
+     width: 30vw;
      height: 70%;
     align-items:center;
     padding-left: 0px;
@@ -278,7 +278,7 @@ button:active {
     min-height: 200px;
     
    }
-    button{
+    .nav-buttons button{
     
     align-items: center;
     margin-right: 10px;
@@ -288,5 +288,20 @@ button:active {
    .nav-buttons{
     width: 230px;
    }
+
+   .profile-pic {
+ 
+  height: 30px;
+  border-radius: 50%;
+  width: 30px;
+  margin-right: 5px;
+  
+  
+}
+
+.username {
+  margin-left: 5px;
+  margin-right: 50px; 
+}
 
   }
