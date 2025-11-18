@@ -1,0 +1,348 @@
+ 
+    :root {
+      --primary: #013c31;
+      --secondary: #52ab98;
+      --accent: #A8D5BA;
+      --bg-light: #f6fdf9;
+      --text-dark: #013c31;
+      --danger: #d9534f;
+      --shadow: rgba(0,0,0,0.15);
+    }
+
+body {
+      margin: 0;
+      font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+      background: linear-gradient(to left, #F9FBFC, #A8D5BA);
+      color: #013c31;
+      overflow-x: hidden;
+    }
+
+      /* Intro Section */
+.intro {
+  position: relative;
+  text-align: center;
+  padding: 6rem 2rem;
+  color: #013c31;
+  overflow: hidden;
+}
+
+
+.intro .intro-text {
+  opacity: 0;
+  transform: translateY(40px);
+  will-change: transform, opacity;
+}
+
+
+.intro.animate .intro-text {
+  animation-name: slideIn;
+  animation-duration: 700ms;
+  animation-timing-function: cubic-bezier(.2,.9,.2,1);
+  animation-fill-mode: forwards; 
+}
+
+/* stagger: h1 first, p after */
+.intro.animate .intro-text:nth-of-type(1) {
+  animation-delay: 0.08s;
+}
+.intro.animate .intro-text:nth-of-type(2) {
+  animation-delay: 0.30s;
+}
+
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .intro .intro-text,
+  .intro.animate .intro-text {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+
+
+
+    .tabs {
+      display: flex;
+      justify-content: center;
+      margin: 2rem 0 1rem;
+      border-bottom: 2px solid rgba(0,0,0,0.1);
+    }
+
+    .tab {
+      padding: 0.9rem 1.7rem;
+      cursor: pointer;
+      border: none;
+      background: none;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      transition: all 0.3s ease;
+    }
+
+    .tab.active {
+      color: var(--primary);
+      border-bottom: 4px solid var(--secondary);
+      transform: scale(1.1);
+    }
+    .requests-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 2rem;
+      padding: 1rem 2rem 3rem;
+    }
+
+    
+    .request-card {
+      background: white;
+      border-radius: 14px;
+      padding: 1.5rem;
+      box-shadow: 0 6px 15px var(--shadow);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .request-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+    }
+
+    .request-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 5px;
+      background: linear-gradient(to right, var(--primary), var(--secondary), var(--accent));
+    }
+
+    .request-info h3 {
+      margin: 0 0 0.5rem;
+      color: var(--primary);
+      font-size: 1.2rem;
+    }
+
+    .request-info p {
+      margin: 0.3rem 0;
+      color: #444;
+      font-size: 0.95rem;
+    }
+
+    .request-actions {
+      margin-top: 1rem;
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.6rem;
+    }
+
+    
+    .btn {
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-view {
+      background-color: #e8f7f3;
+      color: var(--primary);
+    }
+
+    .btn-accept {
+      background-color: var(--secondary);
+      color: white;
+    }
+
+    .btn-reject {
+      background-color: var(--danger);
+      color: white;
+    }
+
+    .btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    /* ====== MODAL ====== */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0; top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.5);
+      backdrop-filter: blur(4px);
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 0.3s ease forwards;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 2rem;
+      border-radius: 14px;
+      width: 90%;
+      max-width: 480px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+      animation: scaleUp 0.4s ease forwards;
+      position: relative;
+    }
+
+    @keyframes scaleUp {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal h2 {
+      color: var(--primary);
+      margin-top: 0;
+    }
+
+    .modal img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 12px; right: 16px;
+      font-size: 1.3rem;
+      color: #999;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+
+    .close-btn:hover {
+      color: var(--primary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: #013c31;
+      background: #e8f6ef;
+      border-top: 2px solid rgba(0,0,0,0.1);
+      font-size: 0.9rem;
+    }
+
+     /* ====== RESPONSIVE ====== */
+
+/* Small devices: smartphones (max-width: 600px) */
+@media (max-width: 600px) {
+  .intro {
+    padding: 4rem 1rem;
+  }
+
+  .intro .intro-text {
+    font-size: 1.6rem; /* smaller heading */
+  }
+
+  .tabs {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .tab {
+    width: 100%;
+    text-align: center;
+    padding: 0.8rem 0;
+    font-size: 1rem;
+  }
+
+  .requests-container {
+    padding: 1rem;
+    gap: 1rem;
+    grid-template-columns: 1fr; /* single column on small screens */
+  }
+
+  .request-card {
+    padding: 1rem;
+  }
+
+  .request-info h3 {
+    font-size: 1.1rem;
+  }
+
+  .request-info p {
+    font-size: 0.9rem;
+  }
+
+  .request-actions {
+    flex-direction: column;
+    gap: 0.5rem;
+    justify-content: center;
+  }
+
+  .modal-content {
+    width: 95%;
+    padding: 1.5rem;
+  }
+}
+
+/* Medium devices: tablets (max-width: 900px) */
+@media (max-width: 900px) {
+  .requests-container {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .intro {
+    padding: 5rem 1.5rem;
+  }
+
+  .intro .intro-text {
+    font-size: 2rem;
+  }
+
+  .tab {
+    font-size: 1rem;
+    padding: 0.7rem 1.2rem;
+  }
+
+  .request-info h3 {
+    font-size: 1.15rem;
+  }
+
+  .request-info p {
+    font-size: 0.95rem;
+  }
+
+  .request-actions {
+    gap: 0.5rem;
+  }
+}
+
+/* Extra small adjustments for very small screens */
+@media (max-width: 400px) {
+  .intro .intro-text {
+    font-size: 1.5rem;
+  }
+
+  .tab {
+    font-size: 0.95rem;
+    padding: 0.6rem;
+  }
+
+  .request-actions .btn {
+    font-size: 0.85rem;
+    padding: 0.4rem 0.8rem;
+  }
+}
