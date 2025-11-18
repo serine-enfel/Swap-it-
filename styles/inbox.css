@@ -9,6 +9,7 @@ body {
 }
 
 section {
+  padding-top: 80px;
   display: flex;
   flex-direction: column;
   width: 89%;
@@ -129,15 +130,16 @@ box-shadow: 0 8px 16px rgba(13, 53, 98, 0.5);
   height: auto;
   border-radius: 40px;
   line-height: 30px;
-  border: none;
-  font-weight: 400;
-  font-size: 1.1rem;
-  color: #eaf3ef;
+  border: 1px solid #ace4d0;
+  font-weight: 600;
+  font-size: 1rem;
+  color: #496558;
 
-  background-image: linear-gradient(45deg, #76fc93, #095A09);
+  background-image: linear-gradient(45deg, rgb(215, 241, 213) ,#ace4d0);
   transition: transform 0.2s ease;
 }
 .gochat:hover {
+    opacity: 0.9;
     transform: scale(1.03);
     filter: brightness(1.1);
     cursor: pointer;
