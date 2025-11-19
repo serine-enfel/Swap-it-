@@ -6,10 +6,53 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
   <link rel="stylesheet" href="styles/inbox.css">
+  <link rel="stylesheet" href="styles/navbar.css">
   <title>inbox</title>
 </head>
 
 <body>
+  <div class="header">
+        
+          <div class="hamburger">
+         <span class="bar"></span>
+         <span class="bar"></span>
+         <span class="bar"></span>
+      </div>
+        
+       <img class="logo"  src="logoo/logo3.png" alt="logo">
+     
+      
+   <nav id="navbar">
+      <ul class="nav-links">
+        <li><a href="home.html"> <i class="fa-solid fa-house"></i> HOME</a></li> 
+        <li><a href="discover.html"><i class="fa-solid fa-magnifying-glass"></i> Discover </a></li>       
+      
+         <li><a href="inbox.html" id="msgLink"><i class="fa-solid fa-comment"></i> Messages</a></li>
+        <li><a href="#" id="commentLink"><i class="fa-solid fa-message"></i> Comments</a></li>
+         <li><a href="contact.html" id="contavttLink"><i class="fa-solid fa-phone"></i> Contact</a></li>    
+        
+     </nav>
+             <div class="profile-section" id="profileSection" >
+            <a href="profile.html" class="profile-link">
+                <img src="logoo/logo3.png" alt="Profile Picture" class="profile-pic">
+                <span class="username">Username</span>
+            </a>
+        </div>
+
+      </ul>  
+ 
+       <div class="nav-buttons" id="authButtons">
+  <button class="login-btn" onclick="window.location.href='signin.html'">LogIn</button>
+  <button class="signup-btn" onclick="window.location.href='signup.html'">Sign Up</button>
+  <button class="logout-btn" id="logoutBtn" >Log Out</button>
+       </div>
+
+
+       
+       
+   
+       
+  </div>
   <section>
     <p class="pageName">💬Messages & Swap Requests</p>
     <p class="nameDesciption">View your conversations and manage swap requests ✨</p>
@@ -298,6 +341,7 @@
 
   </section>
 
+  <script src="script/navbar.js"></script>
   <script src="scripts/inbox.js"></script>
 </body>
 
