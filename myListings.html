@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SwapIt | My Listings</title>
+  <link rel="stylesheet" href="styles/navbar.css">
+  <link rel="stylesheet" href="styles/myListings.css">
+</head>
+
+<body>
+
+  <!-- Navbar -->
+ <div class="header">
+        
+          <div class="hamburger">
+         <span class="bar"></span>
+         <span class="bar"></span>
+         <span class="bar"></span>
+      </div>
+        
+       <img class="logo"  src="logoo/logo3.png" alt="logo">
+     
+      
+   <nav id="navbar">
+     <ul class="nav-links">
+        <li><a href="companyDashborad.html"> <i class="fa-solid fa-house"></i> HOME</a></li> 
+        <li><a href="myListings.html"><i class="fa-solid fa-magnifying-glass"></i> My Listings </a></li>       
+         <li><a href="myRequests.html"><i class="fa-solid fa-magnifying-glass"></i> My Requests </a></li>
+         <li><a href="inbox.html" id="msgLink"><i class="fa-solid fa-comment"></i> Messages</a></li>
+        <li><a href="#" id="commentLink"><i class="fa-solid fa-message"></i> Comments</a></li>
+         <li><a href="contact.html" id="contavttLink"><i class="fa-solid fa-phone"></i> Contact</a></li>    
+      </ul>
+  </nav>
+             <div class="profile-section" id="profileSection" >
+               <a href="profile.html" class="profile-link">
+                <img src="logoo/logo3.png" alt="Profile Picture" class="profile-pic">
+                <span class="username">Username</span>
+             </a>
+                 </div>
+
+       
+ 
+       <div class="nav-buttons" id="authButtons">
+  <button class="login-btn" onclick="window.location.href='signin.html'">LogIn</button>
+  <button class="signup-btn" onclick="window.location.href='signup.html'">Sign Up</button>
+  <button class="logout-btn" id="logoutBtn" >Log Out</button>
+       </div>
+
+
+        
+  </div>
+
+
+  <!-- Intro -->
+  <section class="intro">
+    <h2>My Company Listings</h2>
+    <p>Manage all your waste exchange listings here. Edit, remove, or add new ones with ease!</p>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats">
+    <h3>Total Listings: <span id="listingCount">0</span></h3>
+    <p>Your listing history is displayed below. Keep contributing for a greener tomorrow!</p>
+  </div>
+
+  <!-- Listings -->
+  <div class="listings" id="myListingContainer"></div>
+
+  <!-- Add Listing -->
+  <div class="add-listing">
+    <button onclick="openAddModal()">+ Add New Listing</button>
+  </div>
+
+  <!-- Add/Edit Modal -->
+  <div class="modal" id="listingModal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2 id="modalTitle">Add Listing</h2>
+      <input type="text" id="title" placeholder="Title" style="width:100%;margin-bottom:0.5rem;">
+      <input type="text" id="category" placeholder="Category" style="width:100%;margin-bottom:0.5rem;">
+      <input type="text" id="price" placeholder="Price" style="width:100%;margin-bottom:0.5rem;">
+      <input type="text" id="weight" placeholder="Weight" style="width:100%;margin-bottom:0.5rem;">
+      <input type="text" id="img" placeholder="Image URL" style="width:100%;margin-bottom:0.5rem;">
+      <textarea id="desc" placeholder="Description" style="width:100%;height:80px;margin-bottom:1rem;"></textarea>
+      <button onclick="saveListing()">Save</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+<footer class="footer">
+  <section class="swap-section">
+  <div class="swap-container">
+    <div class="swap-image">
+      <img src="logoo/logo1.png" alt="SwapIt Logo">
+    </div>
+
+    <div class="swap-text">
+      <h2>Ready to Make a Difference?</h2>
+      <h1>Start Swapping <br>Now  </h1>
+      <p>Join thousands of users who are already making<br>
+      sustainable choices every day.</p>
+    </div>
+  </div>
+</section> 
+    <div class="footer-bottom"> 
+      <div class="footer-socials"> 
+        <h3> Follow Us :</h3> <a href="#" class="facebook"><i class="fab fa-facebook-f"></i></a> 
+        <a href="#" class="instagram"><i class="fab fa-instagram"></i></a> 
+        <a href="#" class="twitter"><i class="fab fa-x-twitter"></i></a> 
+        <a href="#" class="linkedin"><i class="fab fa-linkedin-in"></i></a> 
+      </div> 
+      <div class="footer-links"> <h3>Quick Links :</h3> 
+        <ul>
+           <li><a href="home.html">Home</a></li>
+           <li><a href="discover.html">Browse Items</a></li> 
+           <li><a href="#">FAQ</a></li>
+            <li><a href="contact.html">Contact</a></li> 
+          </ul>
+         </div> 
+         <div class="footer-links"> <p>© 2025 SwapIt. All rights reserved.</p>
+           <ul> <li><a href="#">Terms & Conditions</a></li> </ul> </div> </div> </footer>
+
+
+  <script src="scripts/myListings.js"></script>
+  <script src="script/navbar.js"></script>
+</body>
+</html>
