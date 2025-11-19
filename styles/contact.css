@@ -116,7 +116,9 @@ box-sizing: border-box;
      border-radius: 10px;
      transition: 0.3s;
      font-family: 'Poppins', sans-serif;
-
+     display: flex;
+    align-items: center;
+    justify-content: center;
    }
 
    textarea.input{
@@ -162,6 +164,7 @@ box-sizing: border-box;
      z-index: 1000;
      transition: 0.5s;
      color: #82bca5;
+
 
    }
 
@@ -361,8 +364,9 @@ textarea.success {
     color: #9b333c;
     font-size: 13px;
     display: block;
-    margin-top: 4px;
+    margin-top: 0px;
 }
+
 
 
 /* ADD THE MEDIA */
